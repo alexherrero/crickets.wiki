@@ -4,6 +4,7 @@
 - [Install plugins](Install-Into-Project)
 - [Using code review](01-First-Code-Review)
 - [Provision a repo's wiki](Provision-A-Repo-Wiki)
+- [Declare a project's Architecture](Declare-Architecture)
 - [Maintain a wiki — wiki-watcher](Run-The-Wiki-Watcher)
 - [Review a change — code review](Use-Code-Review)
 ### 📖 [Reference](Reference)
@@ -65,3 +66,4 @@
 - [0017 — `enhances:` soft composition](0017-enhances-soft-composition)
 - [0018 — per-folder sidebars](0018-per-folder-sidebars)
 - [0019 — wiki provisioning](0019-wiki-provisioning)
+- [0020 — seven-section taxonomy](0020-seven-section-wiki-taxonomy)
