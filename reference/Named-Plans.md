@@ -17,6 +17,7 @@ The `developer-workflows` phase commands `/work`, `/plan`, and `/review` accept 
 | `/review` | `PLAN.md` | — | singleton — unchanged |
 | `/review --name <slug>` | `PLAN-<slug>.md` | — | named pair |
 | `/spawn-worker <name>` | — (creates a worktree bound to the named plan) | — | operator-initiated worktree + `worker/<name>` branch ([Spawning a worker worktree](#spawning-a-worker-worktree)) |
+| `/integrate-worker <name>` | — | `progress-<slug>.md` appended into `progress.md` | merges `worker/<slug>` → `main` only if the integrated tree passes the full gate, then prunes ([Integrating a worker](#integrating-a-worker)) |
 
 > [!NOTE]
 > Paths above are shown by basename. The actual directory is whatever the resolver returns — `.harness/` in standalone mode, or a hosting memory layer's state dir when one is present (see [Resolution](#resolution)).
@@ -133,7 +134,83 @@ When an agentm clone is installed the bridge **delegates** to agentm's `queue_st
 | Helper | wraps `scripts/spawn_worker.py` (inside the `developer-workflows` plugin), invoked as `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/spawn_worker.py" <name>`; accepts `--project-root <path>` / `--worktree-path <path>`. Stdlib-only; mirrors `resolve_plan.py`'s pure-core + injectable-backend shape. Exit codes: `0` ok (worktree path on stdout), `1` graceful-skip (located resolver, no resolvable harness), `2` loud refusal (empty/singleton/unsafe name, no-clobber path/branch collision, resolver refusal, or failed `git worktree add` — never a partial spawn) |
 
 > [!NOTE]
-> **Operator-initiated worktrees.** This plan retires the prior "worktrees are never auto-created" prohibition and replaces it with "worktrees are sanctioned but operator-initiated": the worker workflow creates them deliberately via `/spawn-worker`; normal sessions still never auto-spawn one. The design-decision record for this norm change lands at `/work` time (ADR 0022) — this row anticipates it.
+> **Operator-initiated worktrees.** This retires the prior "worktrees are never auto-created" prohibition and replaces it with "worktrees are sanctioned but operator-initiated": the worker workflow creates them deliberately via `/spawn-worker`; normal sessions still never auto-spawn one. The design-decision record for this norm change is [ADR 0022](0022-retire-worktrees-never-auto).
+
+## Integrating a worker
+
+`/integrate-worker <name>` is the coordinator-side counterpart to [`/spawn-worker`](#spawning-a-worker-worktree) — it **lands** a finished worker. It closes the worker lifecycle: `/plan --stage` → `/plan --activate` → `/spawn-worker` → run `/work` in the worktree → **`/integrate-worker`**. It is **operator-initiated** and merge order is **human-decided** — it integrates the one worker you name, when you name it, and never auto-sequences merges. The task recipe is in [Integrate a worker](Integrate-A-Worker).
+
+The gate runs on the **integrated** tree (the post-merge result), not the worker branch in isolation — so an integration conflict between the worker's work and newer `main` is actually caught — and `main` is protected by a hard-reset-on-red rollback, so it is **never left broken**.
+
+| Property | Value |
+|---|---|
+| Command | `/integrate-worker <name>` |
+| Argument | `<name>` — the worker name; also the named plan slug it was spawned on; optional `--project-root <path>` |
+| Merge | `git merge --no-ff worker/<slug>` → `main` (preserves the worker's per-task commits + records an explicit integration point) |
+| Gate | `scripts/check-all.sh` (the full 8-gate battery) run on the **post-merge / integrated** tree |
+| On RED gate | hard-resets `main` back to the captured pre-merge HEAD; leaves the worktree intact for inspection; prints the gate output |
+| On merge CONFLICT | `git merge --abort`; leaves the worktree intact |
+| On GREEN | appends `progress-<slug>.md` into the singleton `progress.md` (additive — named file kept), then prunes: removes the worktree (worktree-first), then `git branch -d worker/<slug>` (safe — `--no-ff` recorded the merge) |
+| Does **not** | push `main` (local merge only — push stays the operator's act); delete/archive the vault named plan/progress pair; auto-resolve conflicts; auto-sequence merges |
+| Helper | wraps `scripts/integrate_worker.py` (inside the `developer-workflows` plugin), invoked as `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/integrate_worker.py" <name>`. Stdlib-only; mirrors `resolve_plan.py` / `spawn_worker.py`'s pure-core + injectable-backend shape |
+| Exit codes | `0` integrated · `1` graceful-skip (located resolver, no resolvable `_harness/`) · `2` loud (guard refusal · conflict aborted · red gate rolled back) |
+
+### Implementation
+
+| Component | Location | Role |
+|---|---|---|
+| `integrate()` | [`integrate_worker.py:312`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/integrate_worker.py#L312) | Pure-core `integrate(name, root, *, gate, resolver)`. Runs every guard (resolve-first), the `--no-ff` merge, the gate on the merged tree, and on green the promote-then-prune — returns the exit code. |
+| `git merge --no-ff` | [`integrate_worker.py:375`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/integrate_worker.py#L375) | The integration merge. Preserves the worker's per-task commits and records an explicit integration point; a conflict is `git merge --abort`-ed and a red gate hard-resets to the captured pre-merge HEAD. |
+| `_promote()` | [`integrate_worker.py:236`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/integrate_worker.py#L236) | Green-path, additive: appends the worker's `progress-<slug>.md` plus a one-line integration record into the singleton `progress.md` (named file kept). Runs **before** prune. |
+| `_prune()` / `_branch_safe_gone()` | [`integrate_worker.py:217`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/integrate_worker.py#L217), [`:196`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/integrate_worker.py#L196) | Green-path cleanup: removes the worktree (worktree-first), then safe-deletes the branch with `git branch -d` (not `-D` — `--no-ff` made it an ancestor of HEAD). A promote/prune failure is reported but never undoes the merge. |
+| Command wiring | [`commands/integrate-worker.md`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/commands/integrate-worker.md) | The operator-facing `/integrate-worker`. Wires the real gate (`bash scripts/check-all.sh` on the merged tree), surfaces helper output verbatim, never pushes. |
+
+Locked by `scripts/test_integrate_worker.py` — 18 hermetic tests over the guards (resolve-first, named-only, branch/worktree discovery, detached/dirty refusals), the conflict-abort and red-gate rollback paths, and the green promote-then-prune.
+
+### Pre-mutation guards
+
+All run **before** any merge — a refusal (exit 2) leaves `main` and the worktree untouched, so there is no partial integration to clean up. The command refuses when:
+
+| Condition | Behavior |
+|---|---|
+| `<name>` empty or the singleton | refuse — `<name>` must be a real named-plan slug |
+| `worker/<slug>` branch missing | refuse — nothing to integrate |
+| worktree undiscoverable | refuse — cannot locate the worker's checkout |
+| `main` working tree dirty | refuse — would entangle in-flight changes with the merge |
+| plan/progress pair unresolvable | refuse — the resolver's refusal is authoritative and propagated verbatim |
+
+### Orphaned-worktree doctor probe
+
+A read-only `doctor_worktrees.py` (operator-run) lists every `worker/<slug>` worktree and classifies each with its plan mapping. It is the cleanup complement to `/integrate-worker` — **zero mutation**; the coordinator prunes on demand. The probe is **anchored on worker branches** (`git for-each-ref refs/heads/worker/`) correlated with `git worktree list --porcelain`, so it reports both lingering branches with no worktree and worktrees whose directory is gone — not only the worktrees on disk.
+
+| Property | Value |
+|---|---|
+| Script | `doctor_worktrees.py` (read-only); optional `--project-root <path>` (default: cwd) |
+| Lists | every `worker/<slug>` worktree, plus any lingering `worker/<slug>` branch with no worktree |
+| Classifies each | `active` · `merged-but-unpruned` · `orphaned` · `dangling-marker` (mutually exclusive, precedence-ordered) |
+| Per-worktree | the worktree's plan mapping (the `.harness/active-plan` marker's bare slug) + status + a `→` detail line |
+| Integration ref | the repo's current `HEAD` (normally `main`), matching `integrate_worker.py` |
+| Mutates | nothing — every git call is a query (`list`, `for-each-ref`, `merge-base --is-ancestor`); the coordinator prunes on demand once they read the report |
+| Exit | **always `0`** — a report, not a gate |
+
+The four states, in precedence order:
+
+| Status | Means | When |
+|---|---|---|
+| `orphaned` | a leftover ref / stale registration | the branch has no worktree at all (already pruned, or never checked out), **or** its registered worktree directory is gone (git lists it as prunable) — `git worktree prune` + `git branch -d` cleans it up |
+| `dangling-marker` | the worktree cannot bind to a named plan | on disk, but no readable `.harness/active-plan` marker (missing or blank) |
+| `merged-but-unpruned` | a prune candidate | on disk, marker present, and the branch is already an ancestor of the integration ref (an integration that did not prune, or work that landed by hand) |
+| `active` | work in progress — leave it alone | on disk, marker present, branch **not** yet merged |
+
+#### Implementation
+
+| Component | Location | Role |
+|---|---|---|
+| `diagnose()` | [`doctor_worktrees.py:164`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/doctor_worktrees.py#L164) | Pure-core `diagnose(root, *, integration_ref="HEAD")`. Anchored on worker branches ([`_worker_branches`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/doctor_worktrees.py#L132)) correlated with the worktree list ([`_worktrees`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/doctor_worktrees.py#L97)), it classifies each into exactly one of the four states (precedence-ordered) and returns one `WorkerWorktree` ([`:70`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/doctor_worktrees.py#L70)) per branch. Reads the plan mapping via [`_read_marker`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/doctor_worktrees.py#L152) and the merged test via [`_is_merged`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/doctor_worktrees.py#L143). No mutation, no printing. |
+| `_format()` | [`doctor_worktrees.py:211`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/doctor_worktrees.py#L211) | Renders the report: a header tally (counts per status) plus, per worktree, its branch · status · plan slug, the worktree path (or `(no worktree)`), and a `→` detail line. Pure — formats a list into a string. |
+| `main()` | [`doctor_worktrees.py:239`](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/scripts/doctor_worktrees.py#L239) | The CLI: parses `--project-root`, prints `_format(diagnose(root))`, and **returns `0` always** — a read-only diagnostic, never a gate. |
+
+Locked by `scripts/test_doctor_worktrees.py` — 7 hermetic tests over real git in throwaway temp repos: all five reachable states classified correctly (active / merged-but-unpruned / orphaned-dir-gone / orphaned-no-worktree / dangling-marker incl. blank marker), the plan mapping, and a full before/after snapshot (worktree registry + every ref + HEAD + on-disk dirs) asserting the probe leaves the repo byte-identical (read-only).
 
 ## `/work` argument parse rule
 
@@ -191,6 +268,8 @@ The bare paths are **byte-identical** to today's literals; this is locked by an 
 
 - [Run a named plan](Run-A-Named-Plan) — the task recipe for driving `/work --name <slug>` and friends.
 - [Spawn a worker in a worktree](Spawn-A-Worker-In-A-Worktree) — the task recipe for `/spawn-worker`: hand an activated named plan to a worker in its own checkout.
+- [Integrate a worker](Integrate-A-Worker) — the task recipe for `/integrate-worker`: land a finished worker's branch on `main` only if the integrated tree still passes the gate.
+- [ADR 0023 — gate the integrated tree](0023-gate-on-integrated-tree) — the decision behind the gate-on-merged-tree + hard-reset-rollback rows in [Integrating a worker](#integrating-a-worker).
 - [See every active plan](See-Every-Active-Plan) — the read-side recipe: `/queue-status-lite` for a one-glance view of the queue.
 - [Developer Workflows](Developer-Workflows) — the phase-loop plugin these commands belong to.
 - [Why phase-gating](Why-Phase-Gating) — why the loop is gated and state lives on disk.
