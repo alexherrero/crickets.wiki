@@ -20,7 +20,7 @@ A place to keep agent customizations that:
 
 - **Travel across projects.** Install a plugin once; the host's plugin manager makes it available everywhere — nothing is copied per-project.
 - **Travel across hosts.** One source primitive (`kind` + `supported_hosts`) generates a Claude Code plugin *and* an Antigravity plugin.
-- **Stay version-controlled.** Customizations are markdown + YAML, so diffs, rollbacks, and audit history are first-class. The generated `dist/` is committed too, and a CI gate proves it matches `src/`.
+- **Stay version-controlled.** Customizations are markdown + YAML, so every change diffs, rolls back, and audits like ordinary code. The generated `dist/` is committed too, and a CI gate proves it matches `src/`.
 - **Don't bloat the workflow harness.** agentm stays focused on phase-gated workflow; crickets absorbs the customization growth.
 
 ## What it's NOT for
@@ -51,7 +51,7 @@ They're **decoupled** — independent release cycles, and no shared install code
 
 - **Duplicating the state substrate.** `agentm` owns the durable phase state; a crickets plugin that touches a phase (`developer-workflows` shipping the spec itself, or `code-review` engaging at `/review`) reads/writes that substrate via the resolver bridge rather than reimplementing it, and graceful-skips when the capability is absent.
 - **Cross-host parity enforcement.** Each primitive declares its own `supported_hosts`; there's no "every primitive must support both hosts" rule. A Claude-only hook is fine.
-- **A catalog supermarket.** Small, opinionated, deliberate — each primitive earns its keep through use, not by being a catalog entry.
+- **A catalog supermarket.** The catalog stays small, opinionated, and deliberate — each primitive earns its keep through use, not by being a catalog entry.
 
 ## Related
 

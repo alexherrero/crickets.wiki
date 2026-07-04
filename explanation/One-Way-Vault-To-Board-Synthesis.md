@@ -3,7 +3,7 @@
 > [!NOTE]
 > Implemented — catalog bundle #8 (roadmap #41). The `github-projects` plugin is built under `src/github-projects/`; the design calls below are locked and recorded in the [GitHub Projects design](crickets-github-projects). This page is the *why*; [GitHub Projects plugin](GitHub-Projects) is the reference surface and [Sync a project board](Sync-A-Project-Board) the operator recipe.
 
-The `github-projects` plugin answers a specific question: how does a project's state become legible to a human without making the human's view a second place that has to be kept in sync? The answer crickets settles on is **one-way deterministic synthesis** — the vault is the single source of truth, and the GitHub Project board is a *generated* mirror of it, never an editable peer. This page explains why that shape, what it buys, and the one structural property that makes it both safe and a little uncanny: the plugin that maintains the boards is itself tracked on a board.
+The `github-projects` plugin answers a specific question: how does a project's state become legible to a human without making the human's view a second place that has to be kept in sync? The answer crickets settles on is **one-way deterministic synthesis** — the vault is the single source of truth, and the GitHub Project board is a *generated* mirror of it, never an editable peer. That shape pays off in a specific way, and one structural property makes it both safe and a little uncanny: the plugin that maintains the boards is itself tracked on a board.
 
 ## Two sources of truth, one direction
 
@@ -29,7 +29,7 @@ Three properties make the projection trustworthy rather than merely automatic:
 - **Idempotent writes** — `project_sync.py post` is a create-or-update keyed by a stable id. Re-running it converges; it never duplicates. This is what makes the board *recoverable*: if it drifts, you re-sync and it's correct again, with no manual cleanup.
 - **A single write path** — exactly one path (`project_sync.py post`, backed by `gh`) ever writes to GitHub. There is no second writer to race, no back-channel to audit. The `--dry-run` boundary lets you see the render before any of it lands.
 
-Determinism plus idempotency plus one path is what turns "sync the board" from a risky bulk mutation into a safe, repeatable projection.
+Together, these properties turn "sync the board" from a risky bulk mutation into a safe, repeatable projection.
 
 ## What the board mirrors — and what stays vault-only
 
@@ -48,7 +48,7 @@ The vault's roadmap can name a *silent source* — attribution that is meaningfu
 
 The property that makes this plugin distinctive: **the plugin that maintains the boards is itself tracked on a board.** The crickets project's own roadmap (#41 is this very plugin) is synthesized onto crickets' GitHub Project #5; agentm's roadmap onto Project #2. So the work of building the board-synthesizer appears, as Features and an active Plan, on a board the board-synthesizer renders.
 
-This is not a gimmick — it's the strongest possible dogfood. If the projection is wrong, it's wrong about its own development, visibly. The meta-loop means the plugin's correctness is continuously under test against the one project whose state its authors know best.
+The meta-loop is the strongest dogfood available: if the projection is wrong, it's wrong about its own development, visibly. It means the plugin's correctness is continuously under test against the one project whose state its authors know best.
 
 ## Locked design calls
 
