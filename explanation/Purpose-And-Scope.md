@@ -11,7 +11,7 @@ crickets exists so the agent customizations that travel with you — skills, sub
 | What is it? | A personal collection of agent customizations — skills, sub-agents, commands, hooks — shipped as **native host plugins** for Claude Code and Antigravity. |
 | Sibling to? | [`agentm`](https://github.com/alexherrero/agentm) — the phase-gated workflow harness. The harness owns *workflow*; crickets owns *customizations*. |
 | How does it install? | The host's plugin manager — `claude plugin install <plugin>@crickets`, the bootstrap one-liner, or a manual `--plugin-dir`. See [Install crickets plugins](Install-Into-Project). |
-| What's in it? | Six plugins (groups) generated from one source — see [Plugin anatomy](Plugin-Anatomy); the primitive kinds are in [Customization types](Customization-Types). |
+| What's in it? | 13 plugins (groups) generated from one source — see [Plugins](Plugins) for the roster and [Plugin anatomy](Plugin-Anatomy) for the shared structure; the primitive kinds are in [Customization types](Customization-Types). |
 | How is it built? | Author once under `src/<group>/`; `generate.py` emits a native plugin per host into `dist/`. |
 
 ## What it's for
@@ -25,7 +25,7 @@ A place to keep agent customizations that:
 
 ## What it's NOT for
 
-- **Workflow primitives.** `/plan` · `/work` · `/review` · `/release` · `/bugfix` and their phase specs live in agentm. crickets's `developer-workflows` plugin *extracts* the phase loop, but the canonical specs stay in the harness.
+- **Workflow state substrate.** `agentm` owns the durable phase state (`.harness/PLAN.md` / `progress.md`, the vault write protocol, named-plan resolution) that `/plan` · `/work` · `/review` · `/release` · `/bugfix` run on. Since the V5 unbundling, each phase's canonical spec ships in crickets's `developer-workflows` plugin — `agentm` no longer vendors them, having retired the byte-duplicated copies.
 - **Project-specific config.** A particular project's `.claude/` / `.harness/` files belong in that project's repo. crickets ships *portable* customizations, not one codebase's lint config.
 - **Binary artifacts.** Text only — markdown, YAML, JSON, shell. A customization that needs binaries ships a pointer, not the bytes.
 
@@ -34,11 +34,14 @@ A place to keep agent customizations that:
 Sibling repos, cloned side by side (`~/Antigravity/agentm/`, `~/Antigravity/crickets/`):
 
 ```
-  agentm — phase-gated workflow + on-disk state
+  crickets — developer-workflows plugin ships the canonical phase specs
     /setup · /plan · /work · /review · /release · /bugfix
-        │  its phase specs suggest crickets plugins (graceful-skip — neither requires the other)
+        │  phase specs read/write agentm's durable state (graceful-skip — neither requires the other)
         ▼
-  crickets — customizations as native host plugins
+  agentm — durable state substrate + memory engine
+    .harness/PLAN.md · progress.md · vault write protocol · named-plan resolver
+
+  crickets ships every customization, phases included, the same way:
     src/<group>/  →  generate.py  →  dist/<host>/plugins/<group>/
 ```
 
@@ -46,7 +49,7 @@ They're **decoupled** — independent release cycles, and no shared install code
 
 ## Non-goals
 
-- **Replacing the harness's phases.** The phases stay in agentm; a crickets plugin that touches one (e.g. `code-review` at `/review`) engages via a capability probe and graceful-skips when absent.
+- **Duplicating the state substrate.** `agentm` owns the durable phase state; a crickets plugin that touches a phase (`developer-workflows` shipping the spec itself, or `code-review` engaging at `/review`) reads/writes that substrate via the resolver bridge rather than reimplementing it, and graceful-skips when the capability is absent.
 - **Cross-host parity enforcement.** Each primitive declares its own `supported_hosts`; there's no "every primitive must support both hosts" rule. A Claude-only hook is fine.
 - **A catalog supermarket.** Small, opinionated, deliberate — each primitive earns its keep through use, not by being a catalog entry.
 
