@@ -11,5 +11,5 @@ So the order is fixed: machines verify what machines can verify; the LLM augment
 
 ## Related
 
-- [Why adversarial review](Why-Adversarial-Review)
-- [Why phase-gating](Why-Phase-Gating)
+- [Why adversarial review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Why-Adversarial-Review)
+- [Why phase-gating](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Why-Phase-Gating)

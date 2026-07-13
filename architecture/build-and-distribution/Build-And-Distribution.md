@@ -18,8 +18,8 @@ The generator (`scripts/generate.py`) reads each `src/<group>/` and writes a com
 
 ## How it fits
 
-- **[Plugins](Plugins)** — what flows through the pipeline. Each `src/<group>/` is one plugin; the generated `dist/<host>/plugins/<group>/` is the unit you install.
-- **[Host adapters](Host-Adapters)** — where one authored primitive becomes per-host artifacts. Build & distribution runs the emit; host adapters define where each kind lands.
+- **[Plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Plugins)** — what flows through the pipeline. Each `src/<group>/` is one plugin; the generated `dist/<host>/plugins/<group>/` is the unit you install.
+- **[Host adapters](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Host-Adapters)** — where one authored primitive becomes per-host artifacts. Build & distribution runs the emit; host adapters define where each kind lands.
 
 ## Safety
 
@@ -29,10 +29,10 @@ The generator (`scripts/generate.py`) reads each `src/<group>/` and writes a com
 
 Detail:
 
-- [Repo layout](Repo-Layout) — where `src/`, `dist/`, and the install plumbing sit.
-- [Plugin anatomy](Plugin-Anatomy) — the shape of a generated plugin.
-- [Install crickets plugins](Install-Into-Project) — the three install modes, step by step.
-- [CI gates](CI-Gates) — the deterministic checks that guard every build.
-- [Native plugins — the v3 design](crickets-build-system) — why distribution is shaped this way.
+- [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Repo-Layout) — where `src/`, `dist/`, and the install plumbing sit.
+- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Plugin-Anatomy) — the shape of a generated plugin.
+- [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Install-Into-Project) — the three install modes, step by step.
+- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/CI-Gates) — the deterministic checks that guard every build.
+- [Native plugins — the v3 design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/crickets-build-system) — why distribution is shaped this way.
 
-[Architecture](Architecture) · [Reference](Reference) · [Home](Home)
+[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Architecture) · [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Reference) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Home)

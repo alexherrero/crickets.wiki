@@ -1,14 +1,3 @@
----
-title: research — design
-status: launched
-kind: design
-scope: feature
-area: crickets/research
-governs: [src/research/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `research` capability** (deep research + web fetch + synthesis), parent [crickets HLD](crickets-hld.md). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -26,7 +15,7 @@ Research runs in two modes:
 - **On-demand** — answer a question now: `explorer` *(delivered)*, `researcher` *(delivered)*, and a new `idea-search` *(greenfield)* — find what's already in the vault before reaching outward.
 - **Scheduled forward-learning** *(delivered)* — reach approved sources on a cadence, bring back what's worth knowing, surface it; leans by name on agentm's scheduler + approved-source pipeline.
 
-![The research capability: on-demand (explorer · researcher · idea-search) enhances /plan and forward-refs the operator-personal deep-research agent; scheduled forward-learning (learn-forward · codebase-improvement) leans by name on agentm's forward-experience engine (scheduler + approved sources)](diagrams/crickets-research.svg)
+![The research capability: on-demand (explorer · researcher · idea-search) enhances /plan and forward-refs the operator-personal deep-research agent; scheduled forward-learning (learn-forward · codebase-improvement) leans by name on agentm's forward-experience engine (scheduler + approved sources)](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-research.svg)
 
 *Two modes — on-demand and scheduled forward-learning both ship; scheduled forward-learning leans by name on agentm's forward-experience substrate (built 2026-07-07); deep multi-source work is forward-referenced to an operator-personal agent; the on-demand half enhances `/plan`.*
 

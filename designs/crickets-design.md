@@ -1,14 +1,3 @@
----
-title: design — design
-status: launched
-kind: design
-scope: feature
-area: crickets/design
-governs: [src/design-docs/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-24
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-24) · locked 2026-06-28 (final AG design sweep).** child-design — **the `design` capability** (design authoring across the whole sizing ladder above `/plan`). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -41,7 +30,7 @@ The primitives:
 | architecture-rung scaffolding | — | to build | Multi-system HLD + cross-system composition analysis + architecture-review. |
 | abbreviated-design template | template | to build | The default-rung template. |
 
-![The design sizing ladder above /plan: /plan's task list feeds the abbreviated rung (the default most work lands on), then full design (single-system), then architecture (cross-system HLD); the Engineer/Tech-Lead reach for abbreviated, the Designer composes full, the Architect composes architecture — each persona enters at its altitude](diagrams/crickets-design-ladder.svg)
+![The design sizing ladder above /plan: /plan's task list feeds the abbreviated rung (the default most work lands on), then full design (single-system), then architecture (cross-system HLD); the Engineer/Tech-Lead reach for abbreviated, the Designer composes full, the Architect composes architecture — each persona enters at its altitude](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-design-ladder.svg)
 
 *One sizing ladder above `/plan` — abbreviated is the default rung most work lands on, full for a single system, architecture for cross-system HLDs (the four-pillar AG set is the worked example); each persona enters at its altitude.*
 
@@ -91,7 +80,7 @@ The conventions, templates, and voice that govern design authoring **evolve from
 
 The authoring chain is a strictly-ordered pipeline **above `/plan`**, split between interactive prompts and deterministic helpers (the crickets idiom: gates + sorts + writes in unit-tested stdlib Python; section walks + proposals + approvals in the prompt).
 
-![The design authoring pipeline above /plan: optional /interview-me → /spec front matter feeds author (draft→review→final, the only verb that moves Status to final), then translate (final doc → parts/), then sequence (topo-sort → named plans), handing off to the /plan → /work → /review → /release loop; design_doc.py's Status:final gate guards translate and sequence](diagrams/crickets-design-pipeline.svg)
+![The design authoring pipeline above /plan: optional /interview-me → /spec front matter feeds author (draft→review→final, the only verb that moves Status to final), then translate (final doc → parts/), then sequence (topo-sort → named plans), handing off to the /plan → /work → /review → /release loop; design_doc.py's Status:final gate guards translate and sequence](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-design-pipeline.svg)
 
 - **Front matter (optional):** `/interview-me` drives a brief to ~95% confidence one question at a time; `/spec` writes a six-section PRD (its Out-of-scope section is the highest-value one). Both feed a confirmed brief downstream.
 - **The core — `/design` author → translate → sequence:** **author** walks the rung template's sections and is the only verb that moves Status `draft → review → final` (final needs a human "approve as final"); **translate** (gated on Status:final + a non-empty Detailed Design, both via `design_doc.py`) splits the final doc into `parts/`, one per Detailed-Design subsection, each sized for a single `/work` cycle; **sequence** (`design_sequence.py` — a Kahn topo-sort with an alphabetical tie-break, so re-runs never churn) orders the parts by their dependency DAG and writes them via `stage_plan.py` — the first **activated** to a named `PLAN-<doc>-<part>.md`, the rest **queued** inert, never touching the singleton `PLAN.md`.

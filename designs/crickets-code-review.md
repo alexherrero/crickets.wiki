@@ -1,14 +1,3 @@
----
-title: code-review — design
-status: launched
-kind: design
-scope: feature
-area: crickets/code-review
-governs: [src/code-review/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `code-review` capability** (adversarial review — assume the code is broken and prove otherwise). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -40,7 +29,7 @@ The primitives, all delivered.
 
 Plus the **`evidence-tracker`** hook (fires in `/work`), the `cross-review.sh` script, and the `security-review` + `testing-strategy` skills.
 
-![The code-review capability — an implementation of `good` applied to code — composes three surfaces (commands /code-review·/doubt·/simplify, the adversarial sub-agents incl. the cross-model variant, and the evidence-tracker /work-gate hook); the sub-agents are auto-dispatched by /review and the hook gates /work; every reviewer returns a falsifiable finding — failing test · file:line · NO ISSUES, prose rejected](diagrams/crickets-code-review.svg)
+![The code-review capability — an implementation of `good` applied to code — composes three surfaces (commands /code-review·/doubt·/simplify, the adversarial sub-agents incl. the cross-model variant, and the evidence-tracker /work-gate hook); the sub-agents are auto-dispatched by /review and the hook gates /work; every reviewer returns a falsifiable finding — failing test · file:line · NO ISSUES, prose rejected](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-code-review.svg)
 
 *Three operator-invoked commands + the auto-dispatched adversarial sub-agents + the `evidence-tracker` `/work` gate; every reviewer returns a falsifiable finding (prose rejected) — what `good` means concretely.*
 

@@ -2,7 +2,7 @@
 
 Why crickets was created, and for what — the "why does this repo exist" read in under five minutes.
 
-crickets exists so the agent customizations that travel with you — skills, sub-agents, commands, hooks — have a home of their own, one that doesn't crowd the workflow harness. Those customizations grow over time, and if they lived inside agentm they'd slowly bloat a repo whose whole point is a tight, phase-gated workflow. So the two are split by what they own: agentm owns the workflow, crickets owns the customizations. Each stays small and clear about its job, and either one can grow without dragging the other along. The full decision, with consequences, is the [Crickets HLD](crickets-hld).
+crickets exists so the agent customizations that travel with you — skills, sub-agents, commands, hooks — have a home of their own, one that doesn't crowd the workflow harness. Those customizations grow over time, and if they lived inside agentm they'd slowly bloat a repo whose whole point is a tight, phase-gated workflow. So the two are split by what they own: agentm owns the workflow, crickets owns the customizations. Each stays small and clear about its job, and either one can grow without dragging the other along. The full decision, with consequences, is the [Crickets HLD](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-hld).
 
 ## ⚡ Quick Reference
 
@@ -10,8 +10,8 @@ crickets exists so the agent customizations that travel with you — skills, sub
 |---|---|
 | What is it? | A personal collection of agent customizations — skills, sub-agents, commands, hooks — shipped as **native host plugins** for Claude Code and Antigravity. |
 | Sibling to? | [`agentm`](https://github.com/alexherrero/agentm) — the phase-gated workflow harness. The harness owns *workflow*; crickets owns *customizations*. |
-| How does it install? | The host's plugin manager — `claude plugin install <plugin>@crickets`, the bootstrap one-liner, or a manual `--plugin-dir`. See [Install crickets plugins](Install-Into-Project). |
-| What's in it? | 13 plugins (groups) generated from one source — see [Plugins](Plugins) for the roster and [Plugin anatomy](Plugin-Anatomy) for the shared structure; the primitive kinds are in [Customization types](Customization-Types). |
+| How does it install? | The host's plugin manager — `claude plugin install <plugin>@crickets`, the bootstrap one-liner, or a manual `--plugin-dir`. See [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Install-Into-Project). |
+| What's in it? | 13 plugins (groups) generated from one source — see [Plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Plugins) for the roster and [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Plugin-Anatomy) for the shared structure; the primitive kinds are in [Customization types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Customization-Types). |
 | How is it built? | Author once under `src/<group>/`; `generate.py` emits a native plugin per host into `dist/`. |
 
 ## What it's for
@@ -45,7 +45,7 @@ Sibling repos, cloned side by side (`~/Antigravity/agentm/`, `~/Antigravity/cric
     src/<group>/  →  generate.py  →  dist/<host>/plugins/<group>/
 ```
 
-They're **decoupled** — independent release cycles, and no shared install code ([Build system design](crickets-build-system) retired the old byte-synced `lib/install/`). Both are public, with the same PII guardrails (the pre-push hook + `check-no-pii.sh` + gitleaks).
+They're **decoupled** — independent release cycles, and no shared install code ([Build system design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-build-system) retired the old byte-synced `lib/install/`). Both are public, with the same PII guardrails (the pre-push hook + `check-no-pii.sh` + gitleaks).
 
 ## Non-goals
 
@@ -55,7 +55,7 @@ They're **decoupled** — independent release cycles, and no shared install code
 
 ## Related
 
-- [Crickets HLD — purpose, scope, public-with-PII-guardrails](crickets-hld) — the decision with full context + consequences.
-- [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin is.
-- [Customization types](Customization-Types) — the primitive kinds.
-- [Install crickets plugins](Install-Into-Project) — the install modes.
+- [Crickets HLD — purpose, scope, public-with-PII-guardrails](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-hld) — the decision with full context + consequences.
+- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Plugin-Anatomy) — what a crickets plugin is.
+- [Customization types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Customization-Types) — the primitive kinds.
+- [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Install-Into-Project) — the install modes.

@@ -54,13 +54,13 @@ crickets is a source of truth (`src/<group>/`) plus a generator that emits commi
 
 ## Notes
 
-- A new primitive kind or per-host mapping may need a generator/emitter change — see [Manifest-Schema](Manifest-Schema).
-- Some hooks behave differently on Antigravity (it runs plugin hooks observe-only, so a veto/inject hook won't enforce there) — see [Compatibility](Compatibility).
-- **Writing a host-portable hook?** Resolve the workspace from the host's stdin hook-input, not `cwd` — the two hosts invoke hooks differently. See [Hooks](Hooks) for the contract.
+- A new primitive kind or per-host mapping may need a generator/emitter change — see [Manifest-Schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Manifest-Schema).
+- Some hooks behave differently on Antigravity (it runs plugin hooks observe-only, so a veto/inject hook won't enforce there) — see [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Compatibility).
+- **Writing a host-portable hook?** Resolve the workspace from the host's stdin hook-input, not `cwd` — the two hosts invoke hooks differently. See [Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Hooks) for the contract.
 - **`generate.py` subcommands.** `build` writes `dist/` + the repo-root marketplace pointer from `src/`; `check` exits non-zero when `dist/` is out of sync with `src/` (the drift gate CI runs); `clean` removes `dist/` + the pointer.
 
 ## See also
 
-- [Install crickets plugins](Install-Into-Project) — the three install modes.
-- [Manifest-Schema](Manifest-Schema) — primitive frontmatter + `group.yaml`.
-- [The source-of-truth + generator model](crickets-build-system#overview) — how crickets generates native plugins from one `src/`.
+- [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Install-Into-Project) — the three install modes.
+- [Manifest-Schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Manifest-Schema) — primitive frontmatter + `group.yaml`.
+- [The source-of-truth + generator model](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-build-system) — how crickets generates native plugins from one `src/`.

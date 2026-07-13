@@ -25,16 +25,16 @@ Crickets installs into Claude Code and Antigravity with one command. AgentM is i
 curl -fsSL https://raw.githubusercontent.com/alexherrero/crickets/main/bootstrap.sh | bash
 ```
 
-[See requirements](Compatibility) and [install modes](Install-Into-Project) for more information.
+[See requirements](https://raw.githubusercontent.com/wiki/alexherrero/crickets/Compatibility) and [install modes](https://raw.githubusercontent.com/wiki/alexherrero/crickets/Install-Into-Project) for more information.
 
 ## 📖 Learn more
 
 The [wiki](https://github.com/alexherrero/crickets/wiki) covers everything there is to know about crickets. A few links to get you started.
 
-- [What it can do](How-To) — the plugins and the tasks each one handles.
-- [Why it works this way](Explanation) — adversarial review, deterministic gates, phase-gating.
-- [Architecture](Architecture) — how crickets is built and composed.
-- [Reference](Reference) — plugin anatomy, the manifest schema, and the install modes.
+- [What it can do](https://raw.githubusercontent.com/wiki/alexherrero/crickets/How-To) — the plugins and the tasks each one handles.
+- [Why it works this way](https://raw.githubusercontent.com/wiki/alexherrero/crickets/Explanation) — adversarial review, deterministic gates, phase-gating.
+- [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/Architecture) — how crickets is built and composed.
+- [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/Reference) — plugin anatomy, the manifest schema, and the install modes.
 
 ---
 

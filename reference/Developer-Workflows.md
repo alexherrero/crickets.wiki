@@ -9,11 +9,11 @@ Developer Workflows is a set of opinionated workflows covering every phase of de
 
 The workflow — the phase-gated loop, its authoring feed, the `/bugfix` track, and ship discipline:
 
-![The developer-workflows loop: /setup (once) then /plan -> /work -> /review -> /release, with authoring (/design, /spec, /interview-me) feeding /plan, the /bugfix defect track replacing plan+work, and ship discipline (/launch, /deprecate, /ci-cd, /observe) around /release](diagrams/dev-workflows-loop.svg)
+![The developer-workflows loop: /setup (once) then /plan -> /work -> /review -> /release, with authoring (/design, /spec, /interview-me) feeding /plan, the /bugfix defect track replacing plan+work, and ship discipline (/launch, /deprecate, /ci-cd, /observe) around /release](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/diagrams/dev-workflows-loop.svg)
 
 How it composes — what enhances the loop, what requires it, and the AgentM substrate it rests on:
 
-![How developer-workflows composes: code-review, developer-safety, and wiki-maintenance enhance it (soft); design-docs, github-ci, github-projects, releasing-conventions, and testing-conventions require it (hard); it composes one-way onto the AgentM substrate of memory, opinions, and personas](diagrams/dev-workflows-composition.svg)
+![How developer-workflows composes: code-review, developer-safety, and wiki-maintenance enhance it (soft); design-docs, github-ci, github-projects, releasing-conventions, and testing-conventions require it (hard); it composes one-way onto the AgentM substrate of memory, opinions, and personas](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/diagrams/dev-workflows-composition.svg)
 
 ### How it works
 
@@ -28,9 +28,9 @@ The whole loop runs on disk, not in the conversation: the plan, its progress, an
 | Direction | Plugin | How |
 |---|---|---|
 | Enhances (soft) | — | None. Developer Workflows is the base, not an enhancer. |
-| Enhanced by (soft) | [Code Review](Code-Review) · [Developer Safety](Developer-Safety) · [Wiki Maintenance](Wiki-Maintenance) | Code Review runs the adversarial reviewers at `/review`; Developer Safety adds its recoverability control across the loop; Wiki Maintenance dispatches the documenter at phase boundaries — each only when installed alongside. |
+| Enhanced by (soft) | [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Code-Review) · [Developer Safety](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Safety) · [Wiki Maintenance](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Wiki-Maintenance) | Code Review runs the adversarial reviewers at `/review`; Developer Safety adds its recoverability control across the loop; Wiki Maintenance dispatches the documenter at phase boundaries — each only when installed alongside. |
 | Requires (hard) | — | None. Developer Workflows is fully standalone (`requires: []`). |
-| Required by (hard) | [Design Docs](Design-Docs) · [GitHub CI](GitHub-CI) · [GitHub Projects](GitHub-Projects) · [Releasing Conventions](Releasing-Conventions) · [Testing Conventions](Testing-Conventions) | Each declares `requires: [developer-workflows]` — they extend the phase loop and do not install without it. |
+| Required by (hard) | [Design Docs](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Design-Docs) · [GitHub CI](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/GitHub-CI) · [GitHub Projects](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/GitHub-Projects) · [Releasing Conventions](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Releasing-Conventions) · [Testing Conventions](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Testing-Conventions) | Each declares `requires: [developer-workflows]` — they extend the phase loop and do not install without it. |
 
 ### Why not
 
@@ -44,7 +44,7 @@ Developer Workflows is opinionated about how a change should move from brief to 
 
 ### Commands & skills
 
-Each primitive links to the source that implements it. The phase and ship commands, plus the six agents, are host-symmetric; the two hooks are Claude-only ([Antigravity limitations](Antigravity-Limitations)).
+Each primitive links to the source that implements it. The phase and ship commands, plus the six agents, are host-symmetric; the two hooks are Claude-only ([Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Antigravity-Limitations)).
 
 | Primitive | Kind | What it does |
 |---|---|---|
@@ -78,11 +78,11 @@ No configuration — the plugin works out of the box. The phase commands read an
 
 ## See also
 
-- [Named plans](Named-Plans) · [See every active plan](See-Every-Active-Plan) — the multi-plan surface.
-- [Run a named plan](Run-A-Named-Plan) · [Run isolated tasks](Run-Isolated-Tasks) — the worktree lifecycle, including `/work`'s own auto-spawn + auto-close-out.
-- [Evaluator](Evaluator) — the `/review` grader's dispatch contract.
-- [Code Review](Code-Review) · [Developer Safety](Developer-Safety) — the siblings that enhance the loop.
-- [Why phase-gating](Why-Phase-Gating) · [Why adversarial review](Why-Adversarial-Review) — why the loop is shaped this way.
-- [Development lifecycle design](crickets-development-lifecycle) · [Composition design](crickets-composition) — the deeper design.
+- [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Named-Plans) · [See every active plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/See-Every-Active-Plan) — the multi-plan surface.
+- [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-A-Named-Plan) · [Run isolated tasks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-Isolated-Tasks) — the worktree lifecycle, including `/work`'s own auto-spawn + auto-close-out.
+- [Evaluator](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Evaluator) — the `/review` grader's dispatch contract.
+- [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Code-Review) · [Developer Safety](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Safety) — the siblings that enhance the loop.
+- [Why phase-gating](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Why-Phase-Gating) · [Why adversarial review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Why-Adversarial-Review) — why the loop is shaped this way.
+- [Development lifecycle design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-development-lifecycle) · [Composition design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-composition) — the deeper design.
 
-[Reference](Reference) · [Architecture](Architecture) · [Home](Home)
+[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Home)

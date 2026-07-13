@@ -1,14 +1,3 @@
----
-title: privacy — design
-status: launched
-kind: design
-scope: feature
-area: crickets/privacy
-governs: [src/privacy/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `privacy` capability** (keep secrets + personal information out of what gets committed and pushed, and keep good privacy practice in the code). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -31,7 +20,7 @@ privacy works in three layers — **proactive** (don't compose a secret), **dete
 | `pre-push` hook | hook | delivered | Mandatory enforcer — blocks a push carrying a finding. |
 | `privacy-review` | skill | delivered | Review the codebase's privacy **practices** (data minimization · PII-in-logs · retention · consent) — not string scanning. |
 
-![The privacy capability: a deterministic leak floor (pii-patterns · check-no-pii.sh · pii-scrubber · pre-push — built) plus an LLM privacy-review (to adapt); the floor scrubs incident material for diagnostics, maintenance's cve-security-patch is its reactive sibling, and the review consumes the good opinion](diagrams/crickets-privacy.svg)
+![The privacy capability: a deterministic leak floor (pii-patterns · check-no-pii.sh · pii-scrubber · pre-push — built) plus an LLM privacy-review (to adapt); the floor scrubs incident material for diagnostics, maintenance's cve-security-patch is its reactive sibling, and the review consumes the good opinion](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-privacy.svg)
 
 *A deterministic leak floor (delivered — regex, never LLM) and an LLM privacy-practice review (to adapt); the floor scrubs incidents for diagnostics; maintenance's `cve-security-patch` is its reactive sibling.*
 

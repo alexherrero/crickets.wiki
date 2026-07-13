@@ -1,14 +1,3 @@
----
-title: Crickets Composition — design
-status: launched
-kind: design
-scope: feature
-area: crickets/composition
-governs: [src/development-lifecycle/scripts/agentm_bridge.py, scripts/suggest_enhancers.py, src/*/group.yaml]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-22
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-22) · locked 2026-06-28 (final AG design sweep).** child-design — **the composition mechanics**, parent [crickets HLD](crickets-hld.md): how capabilities combine with each other, lean on agentm's opinions, and compose onto the person. The parent stays high-level; this holds the wiring. `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -25,7 +14,7 @@ Three kinds of composition meet here: capability with capability, capability wit
 
 The target shape is **thirteen plugin-capabilities**, and **thirteen plugins ship today** (the sets differ). The target renames `developer-workflows` → `development-lifecycle` (the spine, now owning the feature's whole arc — `launch` / `deprecate` / `retire` included), folds `testing-conventions` + `releasing-conventions` → `conventions` and `status-line-meter` → `token-audit`, and adds the two new `research` / `diagnostics`. The graph below is that target shape:
 
-![The thirteen-capability target shape: a central development-lifecycle spine that four capabilities enhance softly (code-review, developer-safety, wiki, and the new research) and four require hard (github-projects, maintenance, conventions, design); the spine rests on the agentm substrate (memory · opinions · personas), as do token-audit, obsidian-vault, privacy, and the new diagnostics directly; research and diagnostics are new and not yet shipping](diagrams/crickets-composition.svg)
+![The thirteen-capability target shape: a central development-lifecycle spine that four capabilities enhance softly (code-review, developer-safety, wiki, and the new research) and four require hard (github-projects, maintenance, conventions, design); the spine rests on the agentm substrate (memory · opinions · personas), as do token-audit, obsidian-vault, privacy, and the new diagnostics directly; research and diagnostics are new and not yet shipping](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-composition.svg)
 
 *Dashed green = soft `enhances:`; solid = hard `requires:`. **Dimmed nodes** (`research`, `diagnostics`) are the **new capabilities, not yet shipping** — their precise depends/enhances land in their per-capability sub-designs (`crickets-research`, `crickets-diagnostics`, to be authored). `development-lifecycle` (the spine — the renamed `developer-workflows`, now owning the feature's whole arc including `launch` / `deprecate` / `retire`) is the base most build on; `code-review`, `developer-safety`, and `wiki` enhance it; `github-projects`, `maintenance`, `conventions`, and `design` require it; `token-audit`, `obsidian-vault`, and `privacy` rest directly on the substrate. Everything rests, directly or through the spine, on the agentm substrate. Today the thirteen ship under current names (`developer-workflows`, `github-ci`, `design-docs`, `wiki-maintenance`, `pii`, the two `*-conventions`, `status-line-meter`); the renames + merges land in Phase-1/3 build. One line on what each capability is: the [HLD's sub-designs table](crickets-hld.md).*
 

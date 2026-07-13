@@ -1,14 +1,3 @@
----
-title: conventions — design
-status: launched
-kind: design
-scope: feature
-area: crickets/conventions
-governs: [src/releasing-conventions/, src/testing-conventions/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `conventions` capability** (the base set of standards a plugin consumes before opinions weigh in). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -42,7 +31,7 @@ Each enforceable convention is backed by a deterministic gate (`scripts/check-*.
 | **coding** | the day-to-day base (naming · error-handling · structure) under testing + quality — no home today | new |
 | **documentation** | the Diátaxis structure (four modes · single-mode-per-page · intent-group layout · length ceilings · naming) — enforced by [wiki](crickets-wiki.md)'s `check-wiki.py` | partial |
 
-![The conventions hub: phase workflows probe it by name through the resolver and personas lean on it, while opinions cite it one-way; its rules are enforced by the check-all.sh gate battery, and it cites — never re-owns — the standards held by developer-safety, privacy, maintenance, and code-review](diagrams/crickets-conventions.svg)
+![The conventions hub: phase workflows probe it by name through the resolver and personas lean on it, while opinions cite it one-way; its rules are enforced by the check-all.sh gate battery, and it cites — never re-owns — the standards held by developer-safety, privacy, maintenance, and code-review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-conventions.svg)
 
 *Consumers (workflows, personas) read `conventions` by name through the resolver; opinions **cite** it one-way (it is their substrate); its rules are enforced by the **`check-all.sh` gate battery** — the can't-forget floor; and it **cites, never re-owns**, the standards held by `developer-safety` / `privacy` / `maintenance` / `code-review`.*
 

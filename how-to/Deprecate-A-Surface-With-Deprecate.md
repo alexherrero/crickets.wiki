@@ -5,7 +5,7 @@
 
 > [!NOTE]
 > **Goal:** Walk a code surface (API, module, flag, or internal abstraction) through the full deprecation lifecycle — classify compulsory vs advisory, execute removal or write a migration path, and delete zombie code — using the `/deprecate` command.
-> **Prereqs:** the `developer-workflows` plugin installed at a version that ships `/deprecate` ([Install crickets plugins](Install-Into-Project)); a named target surface to deprecate (the argument is required; `/deprecate` without a target is an error).
+> **Prereqs:** the `developer-workflows` plugin installed at a version that ships `/deprecate` ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); a named target surface to deprecate (the argument is required; `/deprecate` without a target is an error).
 
 `/deprecate` encodes a code-as-liability mindset. It first classifies the deprecation:
 
@@ -62,6 +62,6 @@ The command flags common rationalizations as red flags ([`deprecate.md` lines 97
 
 ## See also
 
-- [Developer Workflows plugin](Developer-Workflows) — the plugin that ships `/deprecate`.
-- [How to document a decision with /document-decision](Record-An-Architectural-Decision) — if the deprecation implies a design decision, record it.
-- [Manifest schema](Manifest-Schema) — command primitive frontmatter reference
+- [Developer Workflows plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Developer-Workflows) — the plugin that ships `/deprecate`.
+- [How to document a decision with /document-decision](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Record-An-Architectural-Decision) — if the deprecation implies a design decision, record it.
+- [Manifest schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Manifest-Schema) — command primitive frontmatter reference

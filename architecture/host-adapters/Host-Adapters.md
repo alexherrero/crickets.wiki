@@ -19,8 +19,8 @@ The two hosts agree on most paths and split in a few places: the plugin manifest
 
 ## How it fits
 
-- **[Build & distribution](Build-And-Distribution)** — the pipeline that runs the emit. Host adapters define *where* each kind lands; build & distribution puts it there.
-- **[Customization model](Customization-Model)** — the inputs the adapter switches on. Each primitive's `supported_hosts` + `kind` decide which hosts receive it and what artifact it becomes.
+- **[Build & distribution](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Build-And-Distribution)** — the pipeline that runs the emit. Host adapters define *where* each kind lands; build & distribution puts it there.
+- **[Customization model](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Customization-Model)** — the inputs the adapter switches on. Each primitive's `supported_hosts` + `kind` decide which hosts receive it and what artifact it becomes.
 
 ## Host gaps
 
@@ -30,8 +30,8 @@ The two hosts agree on most paths and split in a few places: the plugin manifest
 
 Detail:
 
-- [Per-host paths](Per-Host-Paths) — the destination table per primitive × host.
-- [Compatibility](Compatibility) — which kinds and hooks are effective on each host.
-- [Antigravity limitations](Antigravity-Limitations) — the host-gap register.
+- [Per-host paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Per-Host-Paths) — the destination table per primitive × host.
+- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Compatibility) — which kinds and hooks are effective on each host.
+- [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Antigravity-Limitations) — the host-gap register.
 
-[Architecture](Architecture) · [Reference](Reference) · [Home](Home)
+[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Architecture) · [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Reference) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Home)

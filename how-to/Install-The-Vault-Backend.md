@@ -39,10 +39,10 @@ The probe is read-only (constructs no backend, writes neither the vault nor `~/.
 
 - **Engine refuses loudly on `storage.backend=vault`**: the plugin isn't discoverable — not installed at the native plugin cache, not found via `$OBSIDIAN_VAULT_SCRIPTS`, and no sibling checkout. Install it (step 1) or point `$OBSIDIAN_VAULT_SCRIPTS` at its `scripts/` dir. The engine never silently demotes to `device-local` — a loud refusal is by design.
 - **Vault path unreachable (e.g. GDrive unmounted)**: `python3 "$CLAUDE_PLUGIN_ROOT/scripts/doctor_vault.py"` reports the `vault-path` row as `[FAIL]` rather than the engine silently falling back — remount the drive and re-run.
-- **No session-start nudge on Antigravity**: expected — Antigravity has no `SessionStart` event, so the conflict-merger nudge is Claude-Code-only. The detector stays reachable on demand via the `vault-doctor` skill and `doctor_vault.py`'s `conflicts` check (run it at session start). See [Antigravity limitations → Hooks](Antigravity-Limitations#2--hooks).
+- **No session-start nudge on Antigravity**: expected — Antigravity has no `SessionStart` event, so the conflict-merger nudge is Claude-Code-only. The detector stays reachable on demand via the `vault-doctor` skill and `doctor_vault.py`'s `conflicts` check (run it at session start). See [Antigravity limitations → Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Antigravity-Limitations).
 
 ## See also
 
-- [Obsidian vault backend](Obsidian-Vault-Backend) — the reference for the seam verbs, capability descriptor, and discovery/lock contract.
-- [Install crickets plugins](Install-Into-Project) — the general plugin install paths.
-- [CI gates](CI-Gates) — the gate battery the conformance-suite proof joins.
+- [Obsidian vault backend](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Obsidian-Vault-Backend) — the reference for the seam verbs, capability descriptor, and discovery/lock contract.
+- [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project) — the general plugin install paths.
+- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/CI-Gates) — the gate battery the conformance-suite proof joins.

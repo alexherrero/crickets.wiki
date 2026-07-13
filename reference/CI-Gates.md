@@ -60,8 +60,8 @@ When a new check earns its keep, add it in **both places**: a `run` line in `scr
 
 ## Related
 
-- [Compatibility](Compatibility) — supported hosts + the per-plugin/hook support matrices.
-- [Modify a plugin](Modify-A-Plugin) — the edit → generate → dogfood loop the gates protect.
-- [Manifest schema](Manifest-Schema) — the contract `lint_src` enforces.
-- [PII Guardrail](PII) — the interactive layer of the PII defense the gates back-stop.
-- [Obsidian vault backend](Obsidian-Vault-Backend) — the vault backend plugin (sole vault-backend implementation since V5-3) whose conformance-suite gate is described above.
+- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Compatibility) — supported hosts + the per-plugin/hook support matrices.
+- [Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Modify-A-Plugin) — the edit → generate → dogfood loop the gates protect.
+- [Manifest schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Manifest-Schema) — the contract `lint_src` enforces.
+- [PII Guardrail](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/PII) — the interactive layer of the PII defense the gates back-stop.
+- [Obsidian vault backend](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Obsidian-Vault-Backend) — the vault backend plugin (sole vault-backend implementation since V5-3) whose conformance-suite gate is described above.

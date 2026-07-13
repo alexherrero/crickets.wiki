@@ -9,11 +9,11 @@ GitHub CI takes the busywork out of dependency updates. When a bot opens a pull 
 
 The repair loop — how a red dependency-update PR is diagnosed, patched, and re-checked, and where it stops:
 
-![A bounded fix loop that reads a failing update PR's check logs and release notes, applies a patch and pushes it, re-runs the checks, and loops up to a capped number of attempts — green checks comment the residual risk and out-of-depth fixes hand back to the operator, and it never merges](diagrams/github-ci-fix-loop.svg)
+![A bounded fix loop that reads a failing update PR's check logs and release notes, applies a patch and pushes it, re-runs the checks, and loops up to a capped number of attempts — green checks comment the residual risk and out-of-depth fixes hand back to the operator, and it never merges](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/diagrams/github-ci-fix-loop.svg)
 
 How it composes — the base it requires and the substrate it rests on:
 
-![github-ci in the centre with a solid slate arrow up to developer-workflows, the phase-loop base it requires, and a dashed purple arrow down onto the AgentM substrate it composes onto one-way](diagrams/github-ci-composition.svg)
+![github-ci in the centre with a solid slate arrow up to developer-workflows, the phase-loop base it requires, and a dashed purple arrow down onto the AgentM substrate it composes onto one-way](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/diagrams/github-ci-composition.svg)
 
 ### How it works
 
@@ -27,7 +27,7 @@ From there it works in a tight loop: apply a fix, push it up, watch the checks r
 |---|---|---|
 | Enhances (soft) | — | None. |
 | Enhanced by (soft) | — | None. |
-| Requires (hard) | [Developer-Workflows](Developer-Workflows) | A hard dependency (`standalone: false`) — GitHub CI installs on top of the base phase loop rather than standing alone. |
+| Requires (hard) | [Developer-Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Developer-Workflows) | A hard dependency (`standalone: false`) — GitHub CI installs on top of the base phase loop rather than standing alone. |
 | Required by (hard) | — | None. |
 
 ### Why not
@@ -58,9 +58,9 @@ One optional environment variable tunes the fix loop; otherwise the plugin works
 
 ## See also
 
-- [Developer Workflows](Developer-Workflows) — the base plugin GitHub CI requires.
-- [Manifest schema](Manifest-Schema) — `requires:` vs `enhances:` and the `standalone` invariant.
-- [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin is and how it's structured.
-- [Install crickets plugins](Install-Into-Project) — the install modes.
+- [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Developer-Workflows) — the base plugin GitHub CI requires.
+- [Manifest schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Manifest-Schema) — `requires:` vs `enhances:` and the `standalone` invariant.
+- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Plugin-Anatomy) — what a crickets plugin is and how it's structured.
+- [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Install-Into-Project) — the install modes.
 
-[Reference](Reference) · [Architecture](Architecture) · [Home](Home)
+[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)

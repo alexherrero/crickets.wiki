@@ -1,14 +1,3 @@
----
-title: build-system — design
-status: launched
-kind: design
-scope: feature
-area: crickets/build-system
-governs: [scripts/generate.py, scripts/src_model.py, scripts/emit_*.py, scripts/lint_src.py, bootstrap.sh]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-21
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-21) · locked 2026-06-28 (final AG design sweep).** child-design — the build pipeline, parent [crickets HLD](crickets-hld.md). Subsumes the launched `crickets-v3-native-plugins.md` design (the *why*; this is the *how* — now its single home; AG Wave 2, 2026-06-24). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3).
@@ -23,7 +12,7 @@ approved: 2026-06-21
 
 One source → one deterministic generator → a native plugin per host → install, with a drift gate keeping the committed output honest:
 
-![Build pipeline: the single source src/&lt;group&gt;/ feeds the deterministic generator, which emits a native plugin per host (Claude Code, Antigravity); bootstrap installs them, and a drift gate re-runs the generator to confirm the committed dist matches the source](diagrams/crickets-build-pipeline.svg)
+![Build pipeline: the single source src/&lt;group&gt;/ feeds the deterministic generator, which emits a native plugin per host (Claude Code, Antigravity); bootstrap installs them, and a drift gate re-runs the generator to confirm the committed dist matches the source](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-build-pipeline.svg)
 
 *One source → one generator → a native plugin per host → install; the drift gate keeps the committed output honest.*
 

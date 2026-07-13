@@ -1,14 +1,3 @@
----
-title: wiki — design
-status: launched
-kind: design
-scope: feature
-area: crickets/wiki
-governs: [src/wiki-maintenance/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `wiki` capability** (opinionated, template-driven wiki maintenance in the operator's voice). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -23,7 +12,7 @@ approved: 2026-06-23
 
 A wiki earns trust only if it stays **true to the code, consistently structured, and in one voice** — otherwise it rots into stale, shapeless prose nobody reads. `wiki` is the system that holds those three: a deterministic structure **floor**, opinionated **authoring**, a drift **watch**, and a **voice-learning** loop — all scoped to `wiki/` and driven at phase boundaries. It enforces the **`documentation` convention** (Diátaxis, from [conventions](crickets-conventions.md)) and writes in the operator's **voice** (an agentm opinion).
 
-![The wiki capability: the code + phase artifacts, the documentation convention (Diátaxis, from conventions), and the operator's voice (a learned opinion) feed the documenter (write-executor scoped to wiki/**), which writes through check-wiki.py (the deterministic gate — Diátaxis, length, vendor) to the wiki/** tree; wiki-watch re-triggers the documenter on drift, and operator edits feed a diataxis-author + style-scope-evaluator voice-learning loop that updates the voice](diagrams/crickets-wiki.svg)
+![The wiki capability: the code + phase artifacts, the documentation convention (Diátaxis, from conventions), and the operator's voice (a learned opinion) feed the documenter (write-executor scoped to wiki/**), which writes through check-wiki.py (the deterministic gate — Diátaxis, length, vendor) to the wiki/** tree; wiki-watch re-triggers the documenter on drift, and operator edits feed a diataxis-author + style-scope-evaluator voice-learning loop that updates the voice](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-wiki.svg)
 
 *The `documenter` authors each page from three inputs — the code + phase artifacts, the **`documentation` convention** (Diátaxis structure, from conventions), and the operator's **voice** — then the deterministic `check-wiki.py` gate must pass before it lands in `wiki/**`. The `wiki-watch` loop re-triggers on drift; the operator's edits feed the voice-learning loop back into the voice.*
 

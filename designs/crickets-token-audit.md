@@ -1,14 +1,3 @@
----
-title: token-audit — design
-status: launched
-kind: design
-scope: feature
-area: crickets/token-audit
-governs: [src/tokens/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `token-audit` capability** (token-cost measurement + live metering — the measurement slice of the `efficient` opinion). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -30,7 +19,7 @@ The primitives, all delivered (+ one fold):
 | `pricing.py` | script | One pinned source of model rates — the only place a price lives. |
 | `status_line_meter.py` | script | The live status-line meter (**folded in** from `status-line-meter`). |
 
-![The token-audit capability: /token-audit (on-demand operator breakdown) and the status_line_meter.py live meter (folds in) both read pricing.py's pinned per-model rates; analyzer.py computes the cache split, 5h windows, and floor; on session-stop it logs a session-cost record to memory (designed), reviewed in dreaming into an efficiency trend that flags creep (designed); token-audit is the measurement half of the efficient opinion](diagrams/crickets-token-audit.svg)
+![The token-audit capability: /token-audit (on-demand operator breakdown) and the status_line_meter.py live meter (folds in) both read pricing.py's pinned per-model rates; analyzer.py computes the cache split, 5h windows, and floor; on session-stop it logs a session-cost record to memory (designed), reviewed in dreaming into an efficiency trend that flags creep (designed); token-audit is the measurement half of the efficient opinion](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-token-audit.svg)
 
 *A deterministic cost analyzer (cache-split · 5-hour windows · the always-load floor) behind both the on-demand `/token-audit` breakdown and the passive live meter; `pricing.py` is the one pinned rate source. Designed (grey): on session-stop the analyzer auto-logs a per-model `session-cost` record to memory, which the dreaming pass reviews to surface an efficiency trend. It supplies the cost truth the `efficient` opinion weighs its budget against.*
 

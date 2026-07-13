@@ -101,6 +101,6 @@ On NEEDS_WORK the FAIL lines name the failing items; route to `/work` (small fix
 
 ## Related
 
-- [Development lifecycle design — evaluator](crickets-development-lifecycle) — why the tight allowlist, the caller-supplied rubric, and coexisting with `adversarial-reviewer`.
+- [Development lifecycle design — evaluator](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-development-lifecycle) — why the tight allowlist, the caller-supplied rubric, and coexisting with `adversarial-reviewer`.
 - [evaluator agent spec](https://github.com/alexherrero/crickets/blob/main/src/developer-workflows/agents/evaluator.md) — the canonical body (input/output contracts, full failure modes).
-- [Customization types](Customization-Types) — what `kind: agent` is.
+- [Customization types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Customization-Types) — what `kind: agent` is.

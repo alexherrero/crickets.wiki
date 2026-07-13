@@ -43,11 +43,11 @@ enhances:
     effect: "/review dispatches the adversarial reviewers"
 ```
 
-See [Plugin anatomy](Plugin-Anatomy) for how these compose into a plugin.
+See [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Plugin-Anatomy) for how these compose into a plugin.
 
 ## Primitive frontmatter (example: skill)
 
-A skill at `skills/<name>/SKILL.md`; other kinds use `<kind>/<name>.<ext>` (see [Per-host paths](Per-Host-Paths)).
+A skill at `skills/<name>/SKILL.md`; other kinds use `<kind>/<name>.<ext>` (see [Per-host paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Per-Host-Paths)).
 
 ```yaml
 ---
@@ -91,8 +91,8 @@ python3 scripts/lint_src.py
 
 ## Related
 
-- [Plugin anatomy](Plugin-Anatomy) — what a plugin is + its overall structure.
-- [Customization types](Customization-Types) — what each `kind` means.
-- [Per-host paths](Per-Host-Paths) — where each kind lands, per host.
-- [Modify a plugin](Modify-A-Plugin) — edit `src/`, regenerate, dogfood.
+- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Plugin-Anatomy) — what a plugin is + its overall structure.
+- [Customization types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Customization-Types) — what each `kind` means.
+- [Per-host paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Per-Host-Paths) — where each kind lands, per host.
+- [Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Modify-A-Plugin) — edit `src/`, regenerate, dogfood.
 - [`src/SCHEMA.md`](https://github.com/alexherrero/crickets/blob/main/src/SCHEMA.md) — the source schema this mirrors.

@@ -1,14 +1,3 @@
----
-title: diagnostics — design
-status: launched
-kind: design
-scope: feature
-area: crickets/diagnostics
-governs: [src/diagnostics/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `diagnostics` capability** (failure analysis + hypothesis generation + cross-session failure-pattern memory), parent [crickets HLD](crickets-hld.md). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -30,7 +19,7 @@ Diagnosis runs as a loop:
 
 The failure-diagnosis engine depends on agentm's **memory system** — cross-session failure-pattern memory is the recall engine put to work.
 
-![Layered failure analysis: a failure (CI · test · runtime) → Layer 0 classify (build/test/type/lint/runtime) → Layer 1 fingerprint (exact-match); a hit returns the prior incident + fix with zero inference, a miss falls back to Layer 2 semantic search (RRF + graph hop) which aliases back to fingerprint; both feed ranked hypotheses, then a failure-incident memory is written (scrubbed by privacy)](diagrams/crickets-diagnostics.svg)
+![Layered failure analysis: a failure (CI · test · runtime) → Layer 0 classify (build/test/type/lint/runtime) → Layer 1 fingerprint (exact-match); a hit returns the prior incident + fix with zero inference, a miss falls back to Layer 2 semantic search (RRF + graph hop) which aliases back to fingerprint; both feed ranked hypotheses, then a failure-incident memory is written (scrubbed by privacy)](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-diagnostics.svg)
 
 *Deterministic-first: classify, then a fingerprint exact-match (a hit returns the prior fix with zero inference); only a miss falls to semantic recall; the incident is scrubbed + written, and a drifted match aliases back so the next recurrence is an exact hit. As-built (2026-07-06): the diagram's Layer 2 "RRF + graph hop" is the diagram's original aspiration, not what shipped — see the `/diagnose` section and the amendment log below.*
 

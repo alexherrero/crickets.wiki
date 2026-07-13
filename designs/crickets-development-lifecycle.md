@@ -1,14 +1,3 @@
----
-title: development-lifecycle — design
-status: launched
-kind: design
-scope: feature
-area: crickets/development-lifecycle
-governs: [src/development-lifecycle/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-22
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-22) · locked 2026-06-28 (final AG design sweep).** child-design — the **development-lifecycle** capability: the loop a developer runs every day, a feature's whole life from plan to retirement. The base every other capability builds on. `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -36,7 +25,7 @@ The lifecycle, first to last:
 
 The one branch off this road is **`/bugfix`** — for defects it replaces `/plan` + `/work` with Report → Analyze → Fix → Verify (mandatory regression test, mandatory `/review`), then rejoins the `/release` path.
 
-![The development-lifecycle loop: /setup (once) → /plan → /work → /review → /release → /launch → /deprecate → /retire, with /bugfix as the defect track that branches off /plan and rejoins at /release — the loop a developer runs every day, a feature's whole life from plan to retirement](diagrams/crickets-development-lifecycle.svg)
+![The development-lifecycle loop: /setup (once) → /plan → /work → /review → /release → /launch → /deprecate → /retire, with /bugfix as the defect track that branches off /plan and rejoins at /release — the loop a developer runs every day, a feature's whole life from plan to retirement](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-development-lifecycle.svg)
 
 *The daily loop and the feature's endpoints, first to retirement; `/bugfix` is the alternate track to plan + work; each step is a short isolated session, state carried on disk between them.*
 
@@ -63,7 +52,7 @@ So the per-workflow **Artifacts** lines below name paths relative to that root: 
 - **`harness-context-session-start`** (`SessionStart`) — surfaces `.harness/PLAN.md` + `progress.md` at session boot so the agent reads the plan before the operator's first message. No-op when no plan is active.
 - **`compact-nudge-resume`** (`UserPromptSubmit`) — on every user prompt, injects a `/clear`-over-`/compact` nudge when context ≥ 60% full or > 400 assistant turns; silent below threshold or on a fresh session. Keeps the session context lean so the state-on-disk substrate can resume cleanly.
 
-Both hooks are Claude-only; they do not fire on Antigravity (see [Antigravity limitations](Antigravity-Limitations)).
+Both hooks are Claude-only; they do not fire on Antigravity (see [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/Antigravity-Limitations)).
 
 ### Routed dispatch + mandatory fan-out announcement (as-built)
 

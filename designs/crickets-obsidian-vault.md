@@ -1,14 +1,3 @@
----
-title: obsidian-vault — design
-status: launched
-kind: design
-scope: feature
-area: crickets/obsidian-vault
-governs: [src/obsidian-vault/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `obsidian-vault` capability** (the Obsidian / Google-Drive storage backend for the agentm memory engine). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -31,7 +20,7 @@ All delivered:
 | `conflict-merger-session-start` | hook | SessionStart notice for conflict + duplicate files (non-blocking). |
 | `vault-doctor` | skill | Operator-facing wrapper over `doctor_vault.py` (Claude Code + Antigravity). |
 
-![One StorageBackend behind the storage seam: the agentm memory engine talks to the seam (the StorageBackend contract + selector), which binds either the device-local backend or obsidian-vault (storage_vault.py); obsidian-vault adds the V5-0 write stack (mutex + content-hash CAS + atomic-write) and conflict handling (vault_conflicts · conflict-merger · vault-doctor)](diagrams/crickets-obsidian-vault.svg)
+![One StorageBackend behind the storage seam: the agentm memory engine talks to the seam (the StorageBackend contract + selector), which binds either the device-local backend or obsidian-vault (storage_vault.py); obsidian-vault adds the V5-0 write stack (mutex + content-hash CAS + atomic-write) and conflict handling (vault_conflicts · conflict-merger · vault-doctor)](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-obsidian-vault.svg)
 
 *The memory engine reaches storage through the seam; `obsidian-vault` is one interchangeable backend (device-local is the other), implementing the `StorageBackend` contract one-way up; it composes the V5-0 concurrency stack + GDrive-conflict handling.*
 

@@ -1,39 +1,3 @@
----
-title: Crickets — High Level Design
-status: launched
-visibility: published
-author: Alex Herrero
-contributors: []
-created: 2026-06-19
-updated: 2026-06-24
-last_major_revision: 2026-06-20
-prd:
-project: https://github.com/users/alexherrero/projects/5
-kind: design
-scope: arc
-reconciles: crickets-composition.md, crickets-build-system.md
-governs:
-  - src/**
-  - scripts/**
-area: crickets/architecture
-children:
-  - crickets-build-system.md
-  - crickets-composition.md
-  - crickets-development-lifecycle.md
-  - crickets-code-review.md
-  - crickets-design.md
-  - crickets-developer-safety.md
-  - crickets-wiki.md
-  - crickets-github-projects.md
-  - crickets-maintenance.md
-  - crickets-conventions.md
-  - crickets-obsidian-vault.md
-  - crickets-token-audit.md
-  - crickets-privacy.md
-  - crickets-research.md
-  - crickets-diagnostics.md
-  - crickets-reporting.md
----
 
 > [!NOTE]
 > **LAUNCHED — the live crickets parent design** (lifted into tracked `wiki/designs/` 2026-06-20, AG Phase-2 C0; all sub-designs content-final 2026-06-24, AG Phase 3). **Reconciles** the earlier standalone designs (developer-plugin-suite + crickets-v3-native-plugins) — their "three"/"six"-plugin identity-lines are superseded — which have since been subsumed into this HLD's [composition](crickets-composition.md) + [build-system](crickets-build-system.md) children (AG Wave 2, 2026-06-24). Built on design-doc Appendix C; inherits the shared beliefs from the [Foundations HLD](https://github.com/alexherrero/agentm/wiki/agentm-foundations-hld) by reference, and composes onto the person — the [agentm HLD](https://github.com/alexherrero/agentm/wiki/agentm-hld). Governance keys stamped: `governs: [src/**, scripts/**]`, `area: crickets/architecture` (AG Phase-2 C0.2).
@@ -61,7 +25,7 @@ crickets is **fourteen capabilities** — each a self-contained plugin, each wri
 
 The capability *name* is the plugin name; the makeup is what's inside. A capability is really just a **shell with a name** — the work lives in the primitives it holds:
 
-![development-lifecycle — one example of a capability: a named shell holding its commands, agents, and hooks](diagrams/crickets-capability-example.svg)
+![development-lifecycle — one example of a capability: a named shell holding its commands, agents, and hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-capability-example.svg)
 
 *A capability is a shell that holds primitives. Here, `development-lifecycle` holds its commands, agents, and hooks — every capability is the same shape, just a different name and a different set of primitives.*
 

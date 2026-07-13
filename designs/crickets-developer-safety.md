@@ -1,14 +1,3 @@
----
-title: developer-safety — design
-status: launched
-kind: design
-scope: feature
-area: crickets/developer-safety
-governs: [src/developer-safety/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `developer-safety` capability** (the control + safety layer: the recoverability gate, operator-control hooks, engineering-norm snippets + their enforcement). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -41,7 +30,7 @@ It engages the phase loop one-directionally — `developer-safety` **enhances** 
 | `coauthor-guard` | hook · prepare-commit-msg | automatic — every commit *(to build)* | Deterministically **strips** any agent `Co-Authored-By` trailer before the commit is written — `commit-no-coauthor` made mechanical, on every host. |
 | `worktrees-operator-initiated` | snippet | composed by other plugins | Worktrees only on operator initiation — never an autonomous spawn. |
 
-![The developer-safety control + safety layer as three gates over a norm layer: the control gate (operator drops STOP/STEER → kill-switch / steer hooks), the judgment gate (every outward action passes a recoverability gate — recoverable proceeds announced, unrecoverable stops for operator confirmation, backstopped by the settings allowlist), and the preservation gate (turn-end commit-on-stop auto-snapshots a dirty tree to refs/auto-save); ambient and never invoked](diagrams/crickets-developer-safety.svg)
+![The developer-safety control + safety layer as three gates over a norm layer: the control gate (operator drops STOP/STEER → kill-switch / steer hooks), the judgment gate (every outward action passes a recoverability gate — recoverable proceeds announced, unrecoverable stops for operator confirmation, backstopped by the settings allowlist), and the preservation gate (turn-end commit-on-stop auto-snapshots a dirty tree to refs/auto-save); ambient and never invoked](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-developer-safety.svg)
 
 *The operator's only manual touch-points are dropping a `STOP` / `STEER` file (halt / redirect) and answering a confirmation when an unrecoverable action hits the gate. Everything else is ambient — the judgment gate runs on every outward action (backstopped mechanically by the settings allowlist), and `commit-on-stop` snapshots a dirty tree automatically at every turn-end.*
 

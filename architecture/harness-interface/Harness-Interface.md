@@ -16,14 +16,14 @@ The seam is graceful-skip in both directions, so each side works alone. A `devel
 
 ## How it fits
 
-- **[Customization model](Customization-Model)** — the mechanism behind the toolkit-plugin→toolkit-phase direction. `enhances:` soft-composition plus the capability probe are what let a plugin augment a phase without hard-wiring to it.
-- **[Plugins](Plugins)** — the concrete seam. `developer-workflows` ships the phase loop as an installable plugin, with its canonical specs; `agentm` retired its byte-duplicated copies at the V5 unbundling.
+- **[Customization model](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Customization-Model)** — the mechanism behind the toolkit-plugin→toolkit-phase direction. `enhances:` soft-composition plus the capability probe are what let a plugin augment a phase without hard-wiring to it.
+- **[Plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Plugins)** — the concrete seam. `developer-workflows` ships the phase loop as an installable plugin, with its canonical specs; `agentm` retired its byte-duplicated copies at the V5 unbundling.
 
 ## See also
 
 Detail:
 
-- [Purpose and scope](Purpose-And-Scope) — what crickets is and is not, and how it sits beside agentm.
+- [Purpose and scope](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Purpose-And-Scope) — what crickets is and is not, and how it sits beside agentm.
 - [Crickets split — agentm Foundations HLD ↗](https://github.com/alexherrero/agentm/wiki/agentm-foundations-hld) — the decision that drew this seam.
 
-[Architecture](Architecture) · [Explanation](Explanation) · [Home](Home)
+[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Architecture) · [Explanation](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Explanation) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Home)

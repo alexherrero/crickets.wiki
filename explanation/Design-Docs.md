@@ -9,9 +9,9 @@ Design Docs gives your agent the two authoring disciplines that come before any 
 
 The authoring pipeline, then how the plugin composes:
 
-![The design pipeline: the operator approves at each gate as /design runs author (interview to a final design doc), then translate (the approved doc into structural parts), then sequence (those parts into named plans in build order), handing the finished plans to the /work loop](diagrams/design-docs-pipeline.svg)
+![The design pipeline: the operator approves at each gate as /design runs author (interview to a final design doc), then translate (the approved doc into structural parts), then sequence (those parts into named plans in build order), handing the finished plans to the /work loop](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/diagrams/design-docs-pipeline.svg)
 
-![How design-docs composes: it sits in the centre with a solid arrow requiring developer-workflows to run the /design workflow, and rests one-way on the AgentM substrate of memory, opinions, and personas, with no soft enhancers](diagrams/design-docs-composition.svg)
+![How design-docs composes: it sits in the centre with a solid arrow requiring developer-workflows to run the /design workflow, and rests one-way on the AgentM substrate of memory, opinions, and personas, with no soft enhancers](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/diagrams/design-docs-composition.svg)
 
 ### How it works
 
@@ -25,7 +25,7 @@ The second is the decision-record discipline. As the agent works, it watches for
 |---|---|---|
 | Enhances (soft) | — | None. |
 | Enhanced by (soft) | — | None. |
-| Requires (hard) | [Developer-Workflows](Developer-Workflows) | The `/design` command delegates to developer-workflows' `/design` implementation; without it the command has nothing to delegate to. |
+| Requires (hard) | [Developer-Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Developer-Workflows) | The `/design` command delegates to developer-workflows' `/design` implementation; without it the command has nothing to delegate to. |
 | Required by (hard) | — | None. |
 
 ### Why not
@@ -53,9 +53,9 @@ No configuration — the plugin works out of the box. The `/design` command read
 
 ## See also
 
-- [How to author a design](Author-A-Design) — the step-by-step guide for `/design author → translate → sequence`.
-- [How to record an architectural decision](Record-An-Architectural-Decision) — the amendment-log workflow, and where the `adr` skill still applies.
-- [Developer-Workflows](Developer-Workflows) — owns the `/design` and `/document-decision` implementations this plugin builds on.
-- [Development lifecycle design](crickets-development-lifecycle) · [Design-docs design](crickets-design) — the deeper design.
+- [How to author a design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Author-A-Design) — the step-by-step guide for `/design author → translate → sequence`.
+- [How to record an architectural decision](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Record-An-Architectural-Decision) — the amendment-log workflow, and where the `adr` skill still applies.
+- [Developer-Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Developer-Workflows) — owns the `/design` and `/document-decision` implementations this plugin builds on.
+- [Development lifecycle design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-development-lifecycle) · [Design-docs design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-design) — the deeper design.
 
-[Reference](Reference) · [Architecture](Architecture) · [Home](Home)
+[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)

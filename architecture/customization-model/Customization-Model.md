@@ -23,16 +23,16 @@ Plugins compose two ways. A plugin `requires:` another when it hard-depends on i
 
 ## How it fits
 
-- **[Plugins](Plugins)** — the unit primitives ship in. Each `src/<group>/` is one plugin; `group.yaml`'s `requires:` / `enhances:` are where one plugin's relationship to another is declared.
-- **[Build & distribution](Build-And-Distribution)** — what reads these manifests. The generator switches on `kind` and `supported_hosts` to emit each plugin.
-- **[Host adapters](Host-Adapters)** — where a primitive's `supported_hosts` + `kind` resolve to a real destination. The model declares intent; the adapter places the artifact.
+- **[Plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Plugins)** — the unit primitives ship in. Each `src/<group>/` is one plugin; `group.yaml`'s `requires:` / `enhances:` are where one plugin's relationship to another is declared.
+- **[Build & distribution](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Build-And-Distribution)** — what reads these manifests. The generator switches on `kind` and `supported_hosts` to emit each plugin.
+- **[Host adapters](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Host-Adapters)** — where a primitive's `supported_hosts` + `kind` resolve to a real destination. The model declares intent; the adapter places the artifact.
 
 ## See also
 
 Detail:
 
-- [Customization types](Customization-Types) — the full primitive catalogue, kind by kind.
-- [Manifest schema](Manifest-Schema) — every frontmatter and `group.yaml` field, and when each is required.
-- [Add a skill](Add-A-Skill) · [Add a plugin](Add-A-Plugin) · [Modify a plugin](Modify-A-Plugin) — the authoring how-tos.
+- [Customization types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Customization-Types) — the full primitive catalogue, kind by kind.
+- [Manifest schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Manifest-Schema) — every frontmatter and `group.yaml` field, and when each is required.
+- [Add a skill](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Add-A-Skill) · [Add a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Add-A-Plugin) · [Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Modify-A-Plugin) — the authoring how-tos.
 
-[Architecture](Architecture) · [Reference](Reference) · [Home](Home)
+[Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Architecture) · [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Reference) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Home)

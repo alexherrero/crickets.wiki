@@ -9,11 +9,11 @@ GitHub Projects gives your team a live, human-readable view of what the agent is
 
 How the sync flows — the vault drives the board one way, and a drift check keeps them honest:
 
-![The github-projects sync pipeline: the vault (roadmap, plans, progress) is read and shaped into versions, features, plans and tasks, then the plugin picks what shows (features and up always, plan and task only for the active plan), renders a short dated summary per item, and pushes it through one write path that creates or updates each issue keyed by id; the result is the human-readable GitHub board, and a drift check compares board back to vault and flags any divergence](diagrams/github-projects-sync.svg)
+![The github-projects sync pipeline: the vault (roadmap, plans, progress) is read and shaped into versions, features, plans and tasks, then the plugin picks what shows (features and up always, plan and task only for the active plan), renders a short dated summary per item, and pushes it through one write path that creates or updates each issue keyed by id; the result is the human-readable GitHub board, and a drift check compares board back to vault and flags any divergence](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/diagrams/github-projects-sync.svg)
 
 How it composes — github-projects both needs the phase loop and adds to it, resting on the AgentM substrate:
 
-![How github-projects composes: github-projects on the left connects to developer-workflows on the right by two arrows — a solid requires arrow (won't install without it) and a dashed-green enhances arrow (the phases emit board updates) — and developer-workflows rests on the AgentM substrate of memory, opinions and personas](diagrams/github-projects-composition.svg)
+![How github-projects composes: github-projects on the left connects to developer-workflows on the right by two arrows — a solid requires arrow (won't install without it) and a dashed-green enhances arrow (the phases emit board updates) — and developer-workflows rests on the AgentM substrate of memory, opinions and personas](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/diagrams/github-projects-composition.svg)
 
 ### How it works
 
@@ -25,9 +25,9 @@ Each item gets a short, dated summary from a fixed set of templates, and every w
 
 | Direction | Plugin | How |
 |---|---|---|
-| Enhances (soft) | [Developer-Workflows](Developer-Workflows) | Its `/plan`, `/work`, `/release`, and `/bugfix` phases emit board updates as they run — gated on the `board-sync` capability, and a no-op when this plugin is absent. |
+| Enhances (soft) | [Developer-Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Workflows) | Its `/plan`, `/work`, `/release`, and `/bugfix` phases emit board updates as they run — gated on the `board-sync` capability, and a no-op when this plugin is absent. |
 | Enhanced by (soft) | — | None. |
-| Requires (hard) | [Developer-Workflows](Developer-Workflows) | Declared in `group.yaml` (`requires: [developer-workflows]`); the phases the board sync hangs off live there. |
+| Requires (hard) | [Developer-Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Workflows) | Declared in `group.yaml` (`requires: [developer-workflows]`); the phases the board sync hangs off live there. |
 | Required by (hard) | — | None. |
 
 ### Why not
@@ -156,11 +156,11 @@ The gate surfaces four kinds of drift: an item with no issue yet, an issue missi
 
 ## See also
 
-- [One-way vault-to-board synthesis](One-Way-Vault-To-Board-Synthesis) — the *why*: one-way deterministic synthesis, the vault-as-source-of-truth, and the meta-loop.
-- [Sync a project board](Sync-A-Project-Board) — the operator recipe for a board sync + the inaugural backfill.
-- [Developer Workflows](Developer-Workflows) — the base plugin `github-projects` requires; the phase commands that emit board updates.
-- [CI gates](CI-Gates) — the gate battery `check_project_sync.py` joins.
-- [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin's `scripts/` payload is.
-- [GitHub Projects design](crickets-github-projects) — the locked design calls (the taxonomy, materialization, field schema, silent-source, and surface) and the why-not-the-alternative for each.
+- [One-way vault-to-board synthesis](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/One-Way-Vault-To-Board-Synthesis) — the *why*: one-way deterministic synthesis, the vault-as-source-of-truth, and the meta-loop.
+- [Sync a project board](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Sync-A-Project-Board) — the operator recipe for a board sync + the inaugural backfill.
+- [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Workflows) — the base plugin `github-projects` requires; the phase commands that emit board updates.
+- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/CI-Gates) — the gate battery `check_project_sync.py` joins.
+- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Plugin-Anatomy) — what a crickets plugin's `scripts/` payload is.
+- [GitHub Projects design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-github-projects) — the locked design calls (the taxonomy, materialization, field schema, silent-source, and surface) and the why-not-the-alternative for each.
 
-[Reference](Reference) · [Architecture](Architecture) · [Home](Home)
+[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Home)

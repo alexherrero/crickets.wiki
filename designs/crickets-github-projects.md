@@ -1,14 +1,3 @@
----
-title: github-projects — design
-status: launched
-kind: design
-scope: feature
-area: crickets/github-projects
-governs: [src/github-projects/]
-parent: crickets-hld.md
-seeded: 2026-06-20
-approved: 2026-06-23
----
 
 > [!NOTE]
 > **LAUNCHED (lifted 2026-06-24, AG Phase 3; originally approved 2026-06-23) · locked 2026-06-28 (final AG design sweep).** child-design — **the `github-projects` capability** (one-way deterministic board-sync — project a vault project's roadmap/plan/progress onto a GitHub Project board). `status: launched` (lifted into tracked `wiki/designs/` 2026-06-24, AG Phase 3). Points *up* at the [crickets HLD](crickets-hld.md).
@@ -31,7 +20,7 @@ The renderer, model, drift detector, schema, templates, DC-2 field-mirroring, an
 | `project_schema.json` | rule | The board-shape contract — the parent chain + the DC-2 field set (Track · Type · Priority · Start · Target · Status). |
 | per-type templates | template | The locked kickoff / progress / closeout triads (task · plan · feature · sub-feature) + single-line forms (version · idea · backlog-item · promotion). |
 
-![One-way deterministic board-sync: the vault project (roadmap · plans · progress — the source of truth) feeds project_sync.py (deterministic, idempotent render) which writes the GitHub Project board (issues + native sub-issue nesting) as a Version→Feature→(Sub-feature)→Plan→Task tree ≥4 deep, each item a kept-current summary body + a comment per commit; check_project_sync.py is a drift gate that detects but never corrects, and the Planner (TPM) persona's depth-maintainer + drift-corrector drives the write path to hold depth + correct drift](diagrams/crickets-github-projects.svg)
+![One-way deterministic board-sync: the vault project (roadmap · plans · progress — the source of truth) feeds project_sync.py (deterministic, idempotent render) which writes the GitHub Project board (issues + native sub-issue nesting) as a Version→Feature→(Sub-feature)→Plan→Task tree ≥4 deep, each item a kept-current summary body + a comment per commit; check_project_sync.py is a drift gate that detects but never corrects, and the Planner (TPM) persona's depth-maintainer + drift-corrector drives the write path to hold depth + correct drift](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/diagrams/crickets-github-projects.svg)
 
 *One direction only — the vault is authored; `project_sync.py` renders it to nested issues (≥4 levels deep; each work item carries a kept-current summary body + a comment per commit); `check_project_sync.py` detects drift but never corrects. The **Planner (TPM)** persona's depth-maintainer + drift-corrector (AG Wave D) drives the write path to hold the depth floor + correct drift.*
 
@@ -54,7 +43,7 @@ A live plan's board reaches **at least four levels — Version → Feature → P
 A version is a one-line *About*. A work item (task / plan / feature / sub-feature) carries **two surfaces**:
 
 - **The issue body — a kept-current summary.** ① **Kickoff** (`Goal · Done-when` for a task, `Goal · Why-it-matters` for a feature) at start, ② **current progress summary** that reflects where the work stands right now, and ③ **Closeout** (`Outcome · Landed/Shipped-link · date`) at ship. The body answers *what is this, and where does it stand* — at a glance.
-- **A comment per commit — the granular trail.** Each commit posts a **GitHub issue comment** — a timeline entry (`{date} ([sha](commit-url)): {summary}`, the commit link built deterministically from the SHA). The comments answer *what happened, commit by commit.* (Altitude follows the unit: a task comments per commit, a plan per task, a feature per plan shipped.)
+- **A comment per commit — the granular trail.** Each commit posts a **GitHub issue comment** — a timeline entry (`{date} ([sha](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/commit-url)): {summary}`, the commit link built deterministically from the SHA). The comments answer *what happened, commit by commit.* (Altitude follows the unit: a task comments per commit, a plan per task, a feature per plan shipped.)
 
 ### Per-commit comment + keep-the-summary-current — two idempotent surfaces
 

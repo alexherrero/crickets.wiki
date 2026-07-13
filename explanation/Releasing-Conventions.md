@@ -9,11 +9,11 @@ Releasing Conventions gives your releases one repeatable set of rules, so cuttin
 
 The release gate — every checklist item must pass before you tag and publish:
 
-![The releasing-conventions release gate: a /release intent enters the pre-tag checklist (CI green on every OS, version bumped, CHANGELOG authored, built files committed, no orphan PRs, full gate battery green), any failing item stops the release to be fixed, and only when all items pass does it tag and publish a clean release](diagrams/releasing-conventions-release-gate.svg)
+![The releasing-conventions release gate: a /release intent enters the pre-tag checklist (CI green on every OS, version bumped, CHANGELOG authored, built files committed, no orphan PRs, full gate battery green), any failing item stops the release to be fixed, and only when all items pass does it tag and publish a clean release](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/diagrams/releasing-conventions-release-gate.svg)
 
 How it composes — the base it requires and the substrate it rests on:
 
-![How releasing-conventions composes: the plugin requires developer-workflows as its base (solid slate arrow), extending that plugin's /release phase, and composes one-way onto the AgentM substrate of memory, opinions, and personas](diagrams/releasing-conventions-composition.svg)
+![How releasing-conventions composes: the plugin requires developer-workflows as its base (solid slate arrow), extending that plugin's /release phase, and composes one-way onto the AgentM substrate of memory, opinions, and personas](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/diagrams/releasing-conventions-composition.svg)
 
 ### How it works
 
@@ -27,7 +27,7 @@ When you are ready to ship, it runs a release checklist before you tag anything:
 |---|---|---|
 | Enhances (soft) | — | None. |
 | Enhanced by (soft) | — | None. |
-| Requires (hard) | [Developer-Workflows](Developer-Workflows) | The `/release` phase this discipline gates; the skill's checklist is what that phase applies before tagging. Both must be enabled for the skill to load. |
+| Requires (hard) | [Developer-Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Developer-Workflows) | The `/release` phase this discipline gates; the skill's checklist is what that phase applies before tagging. Both must be enabled for the skill to load. |
 | Required by (hard) | — | None. |
 
 ### Why not
@@ -55,7 +55,7 @@ No configuration — the plugin works out of the box. It requires `developer-wor
 
 ## See also
 
-- [Developer-Workflows](Developer-Workflows) — the `/release` phase this discipline gates, plus `/work`, `/plan`, and `/bugfix`.
-- [Customization Types](Customization-Types) — what `kind: rule` and `kind: skill` mean.
+- [Developer-Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Developer-Workflows) — the `/release` phase this discipline gates, plus `/work`, `/plan`, and `/bugfix`.
+- [Customization Types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Customization-Types) — what `kind: rule` and `kind: skill` mean.
 
-[Reference](Reference) · [Architecture](Architecture) · [Home](Home)
+[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
