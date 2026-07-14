@@ -4,7 +4,7 @@
 ### 📖 [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Reference)
 ### 🏛️ [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Architecture)
 - [Plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Plugins)
-  - [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Developer-Workflows)
+  - [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Development-Lifecycle)
   - [Developer Safety](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Developer-Safety)
   - [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/Code-Review)
   - [GitHub CI](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/customization-model/GitHub-CI)

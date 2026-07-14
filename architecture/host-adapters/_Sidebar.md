@@ -4,7 +4,7 @@
 ### 📖 [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Reference)
 ### 🏛️ [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Architecture)
 - [Plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Plugins)
-  - [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Developer-Workflows)
+  - [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Development-Lifecycle)
   - [Developer Safety](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Developer-Safety)
   - [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/Code-Review)
   - [GitHub CI](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/host-adapters/GitHub-CI)

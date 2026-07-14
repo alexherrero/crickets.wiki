@@ -4,7 +4,7 @@
 ### 📖 [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Reference)
 ### 🏛️ [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Architecture)
 - [Plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Plugins)
-  - [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Developer-Workflows)
+  - [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Development-Lifecycle)
   - [Developer Safety](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Developer-Safety)
   - [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/Code-Review)
   - [GitHub CI](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/build-and-distribution/GitHub-CI)

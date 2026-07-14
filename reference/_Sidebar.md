@@ -4,7 +4,7 @@
 ### 📖 [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Reference)
 
 **Per-plugin**
-- [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Workflows)
+- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Development-Lifecycle)
 - [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Code-Review)
 - [GitHub Projects](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/GitHub-Projects)
 

@@ -299,6 +299,6 @@ The bare paths are byte-identical to the singleton literals, locked by an execut
 - [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-A-Named-Plan) — the task recipe for driving `/work --name <slug>` and friends, including the auto-spawn + auto-close-out flow.
 - [Development lifecycle design — worktree-native flow](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-development-lifecycle) — the decision behind host-native worktree creation and the PR-gated close-out replacing the old merge-then-gate-then-hard-reset model.
 - [See every active plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/See-Every-Active-Plan) — the read-side recipe: `/queue-status-lite` for a one-glance view of the queue.
-- [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Workflows) — the phase-loop plugin these commands belong to.
+- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Development-Lifecycle) — the phase-loop plugin these commands belong to.
 - [Why phase-gating](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Why-Phase-Gating) — why the loop is gated and state lives on disk.
 - [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Compatibility) — host support for the phase commands.

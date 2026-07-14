@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Goal:** List every active plan in the harness state dir — each plan's name, its `Status:` line, and the most-recent entry of its `progress*.md` — in one read-only dashboard, so a coordinator can see the queue before deciding what to `/work` next.
-> **Prereqs:** the `developer-workflows` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); at least one plan in the harness dir (the singleton `PLAN.md`, or named `PLAN-<slug>.md` pairs — see [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Named-Plans)).
+> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); at least one plan in the harness dir (the singleton `PLAN.md`, or named `PLAN-<slug>.md` pairs — see [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Named-Plans)).
 
 Use `/queue-status-lite` when several plans are in flight at once and you want a single view of all of them. It is the **read side** of the multi-plan surface: the `--name` writers ([Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan)) drive one plan; this glance shows them all. It only reads: it shows you the queue and leaves every decision — what to work, review, or merge — to you.
 
@@ -34,5 +34,5 @@ Use `/queue-status-lite` when several plans are in flight at once and you want a
 
 - [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Named-Plans) — the lookup: the command's arguments, the two backends, and the read bridge's contract.
 - [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan) — the write-side recipe: driving `/work --name <slug>` and friends against one named plan.
-- [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Developer-Workflows) — the phase-loop plugin this command belongs to.
+- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Development-Lifecycle) — the phase-loop plugin this command belongs to.
 - [Why phase-gating](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Why-Phase-Gating) — why state lives on disk and one harness dir can hold several plans.

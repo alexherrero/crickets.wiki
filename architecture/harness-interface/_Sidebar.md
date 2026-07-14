@@ -4,7 +4,7 @@
 ### 📖 [Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Reference)
 ### 🏛️ [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Architecture)
 - [Plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Plugins)
-  - [Developer Workflows](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Developer-Workflows)
+  - [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Development-Lifecycle)
   - [Developer Safety](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Developer-Safety)
   - [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/Code-Review)
   - [GitHub CI](https://raw.githubusercontent.com/wiki/alexherrero/crickets/architecture/harness-interface/GitHub-CI)
