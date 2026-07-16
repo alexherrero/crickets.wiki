@@ -25,7 +25,7 @@ For ongoing upkeep, a watcher can run on its own. Each run looks at what's chang
 
 | Direction | Plugin | How |
 |---|---|---|
-| Enhances (soft) | [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Development-Lifecycle) | Dispatches the `documenter` to author or repair pages at phase boundaries — only when both are installed (`enhances: documentation`). |
+| Enhances (soft) | [Development Lifecycle](Development-Lifecycle) | Dispatches the `documenter` to author or repair pages at phase boundaries — only when both are installed (`enhances: documentation`). |
 | Enhanced by (soft) | — | None. |
 | Requires (hard) | — | None. Wiki Maintenance is fully standalone (`requires: []`). |
 | Required by (hard) | — | None. |
@@ -67,10 +67,10 @@ Per-repo voice and structure overrides live in `wiki/.diataxis-conventions.md`; 
 
 ## See also
 
-- [Provision a repo's wiki](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Provision-A-Repo-Wiki) · [Run the wiki-watcher](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Run-The-Wiki-Watcher) — the how-tos.
-- [Style-Learning Loop](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Style-Learning-Loop) · [Wiki Watch Config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Wiki-Watch-Config) — the voice layer and the watcher config.
-- [Wiki design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-wiki) — why provisioning joins authoring, and the gate-distribution split.
-- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Development-Lifecycle) — the base plugin this enhances at phase boundaries.
-- [Antigravity Limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Antigravity-Limitations) — which surfaces are Claude-first.
+- [Provision a repo's wiki](Provision-A-Repo-Wiki) · [Run the wiki-watcher](Run-The-Wiki-Watcher) — the how-tos.
+- [Style-Learning Loop](Style-Learning-Loop) · [Wiki Watch Config](Wiki-Watch-Config) — the voice layer and the watcher config.
+- [Wiki design](crickets-wiki) — why provisioning joins authoring, and the gate-distribution split.
+- [Development Lifecycle](Development-Lifecycle) — the base plugin this enhances at phase boundaries.
+- [Antigravity Limitations](Antigravity-Limitations) — which surfaces are Claude-first.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

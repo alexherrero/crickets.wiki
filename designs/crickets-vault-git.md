@@ -1,6 +1,6 @@
 
 > [!NOTE]
-> **Proposed** (lifted to tracked `wiki/designs/` 2026-06-28). The git-transport plugin under the agentm [Vault Storage & Presentation Design](https://github.com/alexherrero/agentm/wiki/agentm-vault-storage-presentation) — the plugin is forthcoming, so this governs no code yet. A vault-domain crickets capability alongside [obsidian-vault](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/crickets-obsidian-vault).
+> **Proposed** (lifted to tracked `wiki/designs/` 2026-06-28). The git-transport plugin under the agentm [Vault Storage & Presentation Design](https://github.com/alexherrero/agentm/wiki/agentm-vault-storage-presentation) — the plugin is forthcoming, so this governs no code yet. A vault-domain crickets capability alongside [obsidian-vault](crickets-obsidian-vault).
 
 ## Objective
 

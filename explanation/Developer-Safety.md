@@ -21,7 +21,7 @@ Under the hooks sits the **recoverability** doctrine — the judgment the agent 
 
 | Direction | Plugin | How |
 |---|---|---|
-| Enhances (soft) | [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Development-Lifecycle) | The three hooks engage across the phase loop, and the `recoverability` doctrine backs `/work`'s recoverability gate — only when both are installed. |
+| Enhances (soft) | [Development Lifecycle](Development-Lifecycle) | The three hooks engage across the phase loop, and the `recoverability` doctrine backs `/work`'s recoverability gate — only when both are installed. |
 | Enhanced by (soft) | — | None. |
 | Requires (hard) | — | None. Developer Safety is fully standalone. |
 | Required by (hard) | — | None. |
@@ -55,8 +55,8 @@ No configuration — the plugin works out of the box. The three hooks are driven
 
 ## See also
 
-- [Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Hooks) — the full hook catalog and per-host effectiveness.
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Compatibility) — per-hook Antigravity effectiveness (observe-only vs. doesn't fire at all).
-- [Developer-safety design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-developer-safety) · [Composition design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-composition) — the deeper design.
+- [Hooks](Hooks) — the full hook catalog and per-host effectiveness.
+- [Compatibility](Compatibility) — per-hook Antigravity effectiveness (observe-only vs. doesn't fire at all).
+- [Developer-safety design](crickets-developer-safety) · [Composition design](crickets-composition) — the deeper design.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

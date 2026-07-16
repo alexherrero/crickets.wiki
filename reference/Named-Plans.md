@@ -2,7 +2,7 @@
 
 The `developer-workflows` phase commands `/work`, `/plan`, and `/review` accept an optional `--name <slug>` flag. When you provide a name, these commands operate on a named plan pair — `PLAN-<slug>.md` and `progress-<slug>.md`. They skip the singleton `PLAN.md` and `progress.md` files. This lets you hold several concurrent plans in one shared harness state directory. Bare invocations still resolve to the singleton.
 
-This page explains what a name maps to, how we resolve that name, and the standalone fallback paths. It also covers the read-only `/queue-status-lite` command. You can find the task recipes in [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-A-Named-Plan) and [See every active plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/See-Every-Active-Plan). If you want the context behind this approach, read [Why phase-gating](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Why-Phase-Gating).
+This page explains what a name maps to, how we resolve that name, and the standalone fallback paths. It also covers the read-only `/queue-status-lite` command. You can find the task recipes in [Run a named plan](Run-A-Named-Plan) and [See every active plan](See-Every-Active-Plan). If you want the context behind this approach, read [Why phase-gating](Why-Phase-Gating).
 
 ## ⚡ Quick Reference
 
@@ -39,7 +39,7 @@ The `/setup`, `/release`, and `/bugfix` commands do not accept a plan name. They
 
 ## The `/design` command
 
-The `/design` command handles the upstream authoring step of the phase loop. It starts earlier than `/plan`. You should use it when the problem is ambiguous, involves multiple stakeholders, or touches cross-cutting Quality Attributes and Operations concerns. If you already have a settled design, use `/plan` instead. We provide the task recipe in [Author a design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Author-A-Design). We explain the reasoning behind this split in the [Development lifecycle design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-development-lifecycle).
+The `/design` command handles the upstream authoring step of the phase loop. It starts earlier than `/plan`. You should use it when the problem is ambiguous, involves multiple stakeholders, or touches cross-cutting Quality Attributes and Operations concerns. If you already have a settled design, use `/plan` instead. We provide the task recipe in [Author a design](Author-A-Design). We explain the reasoning behind this split in the [Development lifecycle design](crickets-development-lifecycle).
 
 | Surface | Location |
 |---|---|
@@ -141,7 +141,7 @@ You can find executable tests locking this behavior in `scripts/test_stage_plan.
 
 ## Reading the queue — `/queue-status-lite`
 
-The `/queue-status-lite` command serves as the read complement to the `--name` writers. It lists every active plan in the harness directory. It shows each plan's name, its `Status:` line, and the most recent entry from the matching `progress*.md` file. It does not accept a `--name` flag. It enumerates the entire queue instead of examining one pair. We define it as read-only by contract. It claims nothing, leases nothing, and gates nothing. This leaves you as the final arbiter of who works on which plan. You can find the task recipe in [See every active plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/See-Every-Active-Plan).
+The `/queue-status-lite` command serves as the read complement to the `--name` writers. It lists every active plan in the harness directory. It shows each plan's name, its `Status:` line, and the most recent entry from the matching `progress*.md` file. It does not accept a `--name` flag. It enumerates the entire queue instead of examining one pair. We define it as read-only by contract. It claims nothing, leases nothing, and gates nothing. This leaves you as the final arbiter of who works on which plan. You can find the task recipe in [See every active plan](See-Every-Active-Plan).
 
 | Property | Value |
 |---|---|
@@ -168,7 +168,7 @@ If you have an agentm clone installed, the bridge delegates to agentm's `queue_s
 
 ## Spawning a worker worktree
 
-The auto-spawn step in the `/work` command gives a named plan its own isolated checkout. It uses the host's native worktree primitive to do this. For Claude Code, it uses the `EnterWorktree` tool. For Antigravity, it uses New-Worktree-Mode and `invoke_subagent`. We gate this step behind your authority. It does not run autonomously by default. It triggers only when `.harness/project.json` contains `isolation.mode: worktree-per-plan` or when you explicitly ask for a worktree. You do not need to run a separate spawn command. The `/work` command checks for isolation settings internally at step 1.5. You can read the task recipe in [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-A-Named-Plan).
+The auto-spawn step in the `/work` command gives a named plan its own isolated checkout. It uses the host's native worktree primitive to do this. For Claude Code, it uses the `EnterWorktree` tool. For Antigravity, it uses New-Worktree-Mode and `invoke_subagent`. We gate this step behind your authority. It does not run autonomously by default. It triggers only when `.harness/project.json` contains `isolation.mode: worktree-per-plan` or when you explicitly ask for a worktree. You do not need to run a separate spawn command. The `/work` command checks for isolation settings internally at step 1.5. You can read the task recipe in [Run a named plan](Run-A-Named-Plan).
 
 | Property | Value |
 |---|---|
@@ -181,7 +181,7 @@ The auto-spawn step in the `/work` command gives a named plan its own isolated c
 | Guard | an in-worktree single-owner check (`is_inside_worktree()`) prevents nested spawns |
 
 > [!NOTE]
-> **Operator authority, two forms.** Worker worktrees require your authority. You provide this through an explicit instruction to spawn one, or through a durable `isolation.mode: worktree-per-plan` configuration in `.harness/project.json`. We forbid silent, authority-free auto-spawning. The [Developer safety design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-developer-safety) document explains both forms.
+> **Operator authority, two forms.** Worker worktrees require your authority. You provide this through an explicit instruction to spawn one, or through a durable `isolation.mode: worktree-per-plan` configuration in `.harness/project.json`. We forbid silent, authority-free auto-spawning. The [Developer safety design](crickets-developer-safety) document explains both forms.
 
 ## Closing out a plan
 
@@ -295,10 +295,10 @@ The bare paths match the singleton literals exactly. An executable test locks th
 
 ## Related
 
-- [Author a design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Author-A-Design) — the task recipe for the upstream `/design` authoring step (`author` → `translate` → `sequence`).
-- [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-A-Named-Plan) — the task recipe for driving `/work --name <slug>` and friends, including the auto-spawn + auto-close-out flow.
-- [Development lifecycle design — worktree-native flow](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-development-lifecycle) — the decision behind host-native worktree creation and the PR-gated close-out replacing the old merge-then-gate-then-hard-reset model.
-- [See every active plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/See-Every-Active-Plan) — the read-side recipe: `/queue-status-lite` for a one-glance view of the queue.
-- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Development-Lifecycle) — the phase-loop plugin these commands belong to.
-- [Why phase-gating](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Why-Phase-Gating) — why the loop is gated and state lives on disk.
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Compatibility) — host support for the phase commands.
+- [Author a design](Author-A-Design) — the task recipe for the upstream `/design` authoring step (`author` → `translate` → `sequence`).
+- [Run a named plan](Run-A-Named-Plan) — the task recipe for driving `/work --name <slug>` and friends, including the auto-spawn + auto-close-out flow.
+- [Development lifecycle design — worktree-native flow](crickets-development-lifecycle) — the decision behind host-native worktree creation and the PR-gated close-out replacing the old merge-then-gate-then-hard-reset model.
+- [See every active plan](See-Every-Active-Plan) — the read-side recipe: `/queue-status-lite` for a one-glance view of the queue.
+- [Development Lifecycle](Development-Lifecycle) — the phase-loop plugin these commands belong to.
+- [Why phase-gating](Why-Phase-Gating) — why the loop is gated and state lives on disk.
+- [Compatibility](Compatibility) — host support for the phase commands.

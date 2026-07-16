@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Goal:** Point Claude Code's status line at the `tokens` plugin's script — a one-time, one-line settings change every status-line plugin needs, since only one command can own the status line at a time.
-> **Prereqs:** `tokens` installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)) — the cost and floor-share badges ship in the same plugin, no separate install needed.
+> **Prereqs:** `tokens` installed ([Install crickets plugins](Install-Into-Project)) — the cost and floor-share badges ship in the same plugin, no separate install needed.
 
 Claude Code's status line is a single, exclusive slot: `.claude/settings.json` names exactly one command to run after every response, and its stdout becomes the status bar. Because two plugins can't both own that slot automatically, installing `tokens` puts the script in place but does not — and structurally cannot — wire itself in for you. This is the one manual step.
 
@@ -25,7 +25,7 @@ Claude Code's status line is a single, exclusive slot: `.claude/settings.json` n
 
 3. **Start a new session (or restart the current one).** The status line updates after your next response.
 
-4. **Optional: turn on the budget-readout badge.** The used-%, cost, and floor-share badges work with no further setup. To also see a rolling 5-hour/weekly spend readout against a ceiling, set `CRICKETS_BUDGET_5H` and/or `CRICKETS_BUDGET_WEEKLY` (USD) in your shell environment before starting Claude Code. See [Status Line Meter](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Status-Line-Meter) for the full badge/config breakdown.
+4. **Optional: turn on the budget-readout badge.** The used-%, cost, and floor-share badges work with no further setup. To also see a rolling 5-hour/weekly spend readout against a ceiling, set `CRICKETS_BUDGET_5H` and/or `CRICKETS_BUDGET_WEEKLY` (USD) in your shell environment before starting Claude Code. See [Status Line Meter](Status-Line-Meter#configuration) for the full badge/config breakdown.
 
 ## Verifying it worked
 
@@ -35,6 +35,6 @@ If nothing appears: check `python3 <path-to>/status_line_meter.py <<< '{}'` runs
 
 ## See also
 
-- [Status Line Meter](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Status-Line-Meter) — what each badge means and how it degrades.
-- [Token-Audit](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Token-Audit) — the pricing source the cost badges reuse.
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Compatibility) — which hosts support the status-line surface this wiring step targets.
+- [Status Line Meter](Status-Line-Meter) — what each badge means and how it degrades.
+- [Token-Audit](Token-Audit) — the pricing source the cost badges reuse.
+- [Compatibility](Compatibility) — which hosts support the status-line surface this wiring step targets.

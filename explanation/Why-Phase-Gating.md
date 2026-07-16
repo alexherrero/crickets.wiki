@@ -16,5 +16,5 @@ The payoff is that context stays scoped and verification stays honest. A single 
 
 ## Related
 
-- [Why deterministic gates run first](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Why-Deterministic-Gates)
-- [Purpose and scope](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Purpose-And-Scope)
+- [Why deterministic gates run first](Why-Deterministic-Gates)
+- [Purpose and scope](Purpose-And-Scope)

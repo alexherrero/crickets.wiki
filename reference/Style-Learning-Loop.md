@@ -21,7 +21,7 @@ You rarely touch the loop directly. The wiki-authoring workflows run it for you.
 | Workflow | How it uses the loop |
 |---|---|
 | **`development-lifecycle` phase commands** — `/plan` · `/work` · `/release` · `/bugfix` | dispatch the `documenter` at phase boundaries to author/update wiki pages, composed against the current overlay; operator edits feed the capture |
-| **wiki-watcher** ([Wiki Watch Config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Wiki-Watch-Config)) | runs the `documenter` on a loop to keep a wiki in sync — the same compose-then-capture path |
+| **wiki-watcher** ([Wiki Watch Config](Wiki-Watch-Config)) | runs the `documenter` on a loop to keep a wiki in sync — the same compose-then-capture path |
 | **`wiki-author` / `diataxis-author` skill** | the engine — composes drafts via `style_resolver` and captures edits into lessons |
 
 The loop's effect is mostly invisible. The documenter's drafts already carry the learned voice. You review them to grow that voice.
@@ -56,6 +56,6 @@ The workflows above invoke the loop automatically. You can experiment with it ex
 
 ## Related
 
-- [Wiki Maintenance design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-wiki) — This explains why the voice layer and operator-in-the-loop learning exist.
-- [Wiki Watch Config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Wiki-Watch-Config) — This is the wiki-watcher. It runs the documenter.
-- [Customization types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Customization-Types) — These are the kinds the `wiki-maintenance` plugin ships.
+- [Wiki Maintenance design](crickets-wiki) — This explains why the voice layer and operator-in-the-loop learning exist.
+- [Wiki Watch Config](Wiki-Watch-Config) — This is the wiki-watcher. It runs the documenter.
+- [Customization types](Customization-Types) — These are the kinds the `wiki-maintenance` plugin ships.

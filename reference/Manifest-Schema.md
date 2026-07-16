@@ -43,11 +43,11 @@ enhances:
     effect: "/review dispatches the adversarial reviewers"
 ```
 
-You can read [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Plugin-Anatomy) to learn how you compose these into a plugin.
+You can read [Plugin anatomy](Plugin-Anatomy) to learn how you compose these into a plugin.
 
 ## Primitive frontmatter (example: skill)
 
-You place a skill at `skills/<name>/SKILL.md`. You use `<kind>/<name>.<ext>` for other kinds. You can read [Per-host paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Per-Host-Paths) for details.
+You place a skill at `skills/<name>/SKILL.md`. You use `<kind>/<name>.<ext>` for other kinds. You can read [Per-host paths](Per-Host-Paths) for details.
 
 ```yaml
 ---
@@ -91,8 +91,8 @@ python3 scripts/lint_src.py
 
 ## Related
 
-- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Plugin-Anatomy) — You learn what a plugin is + its overall structure.
-- [Customization types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Customization-Types) — You learn what each `kind` means.
-- [Per-host paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Per-Host-Paths) — You learn where each kind lands, per host.
-- [Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Modify-A-Plugin) — You learn how to edit `src/`, regenerate, and dogfood.
+- [Plugin anatomy](Plugin-Anatomy) — You learn what a plugin is + its overall structure.
+- [Customization types](Customization-Types) — You learn what each `kind` means.
+- [Per-host paths](Per-Host-Paths) — You learn where each kind lands, per host.
+- [Modify a plugin](Modify-A-Plugin) — You learn how to edit `src/`, regenerate, and dogfood.
 - [`src/SCHEMA.md`](https://github.com/alexherrero/crickets/blob/main/src/SCHEMA.md) — You can read the source schema this mirrors.

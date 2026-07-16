@@ -9,11 +9,11 @@ crickets runs on Claude Code and Antigravity, on all three OSes — this table s
 | **Claude Code** (Anthropic CLI / IDE) | ✅ supported | the primary surface; CI-verified on every push |
 | **Antigravity 2.0** + the **`agy`** CLI | ✅ supported | CI-verified; some hooks run observe-only (below) |
 
-Every customization declares `supported_hosts:` in its manifest, and the generator emits each plugin only for the hosts it supports. Destination paths per kind: [Per-Host Paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Per-Host-Paths).
+Every customization declares `supported_hosts:` in its manifest, and the generator emits each plugin only for the hosts it supports. Destination paths per kind: [Per-Host Paths](Per-Host-Paths).
 
 ## Operating systems
 
-Linux, macOS, and Windows (PowerShell 7+) are tested on every pull request (a plain push to `main` only runs a light syntax check) — the per-OS workflows, the aggregate badge, and the gate battery are in [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/CI-Gates).
+Linux, macOS, and Windows (PowerShell 7+) are tested on every pull request (a plain push to `main` only runs a light syntax check) — the per-OS workflows, the aggregate badge, and the gate battery are in [CI gates](CI-Gates).
 
 ## Per-plugin host support
 
@@ -26,7 +26,7 @@ Claude Code supports every plugin fully; the **Support** column reflects Antigra
 | `code-review` | ⚠️ Partial | the `evidence-tracker` hook is Claude-only |
 | `maintenance` | ✅ Supported | — |
 | `privacy` | ✅ Supported | — |
-| `wiki` | ⚠️ Partial | the slash commands + the `wiki-author` skill are Claude-only ([why](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Antigravity-Limitations)) |
+| `wiki` | ⚠️ Partial | the slash commands + the `wiki-author` skill are Claude-only ([why](Antigravity-Limitations)) |
 | `design` | ✅ Supported | — |
 | `github-projects` | ✅ Supported | — |
 | `obsidian-vault` | ⚠️ Partial | the `conflict-merger-session-start` hook is Claude-only (SessionStart) |
@@ -47,13 +47,13 @@ A hook can be *emitted* on a host without being *effective* there. Antigravity r
 | `evidence-tracker` | `code-review` | ✅ effective | ❌ Claude-only | needs the veto contract Antigravity lacks (`[claude-code]`) |
 | `harness-context` | `development-lifecycle` | ✅ effective | ❌ Claude-only | SessionStart — Antigravity has no SessionStart surface |
 
-**Rule of thumb:** side-effect-only hooks port to both hosts; any hook whose value depends on a veto (exit code) or an inject (stdout) is Claude-only-effective. The full catalog is in [Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Hooks).
+**Rule of thumb:** side-effect-only hooks port to both hosts; any hook whose value depends on a veto (exit code) or an inject (stdout) is Claude-only-effective. The full catalog is in [Hooks](Hooks).
 
-Authoring a host-portable hook? Resolve the workspace from stdin, not `cwd` — see [Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Hooks).
+Authoring a host-portable hook? Resolve the workspace from stdin, not `cwd` — see [Hooks](Hooks).
 
 ## Snippet emission
 
-The `snippet` kind is an instruction fragment. The generator emits it **as an Antigravity `rules/` file** (`<plugin>/rules/<name>.md`) and **drops it on Claude Code**, which has no instruction-file primitive to land it in. So `developer-safety`'s `commit-no-coauthor` + `worktrees-operator-initiated` conventions ship as Antigravity rules with no Claude-Code form. See [Per-Host Paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Per-Host-Paths).
+The `snippet` kind is an instruction fragment. The generator emits it **as an Antigravity `rules/` file** (`<plugin>/rules/<name>.md`) and **drops it on Claude Code**, which has no instruction-file primitive to land it in. So `developer-safety`'s `commit-no-coauthor` + `worktrees-operator-initiated` conventions ship as Antigravity rules with no Claude-Code form. See [Per-Host Paths](Per-Host-Paths).
 
 ## Antigravity 2.0 gaps
 
@@ -63,7 +63,7 @@ Three Antigravity surfaces have **no file-based authoring path**, so crickets ca
 - **Scheduled tasks / triggers** — Python registration patterns, no file-based config; crickets ships none.
 - **Multi-agent orchestration** — operator-facing (`start_subagent`); no plugin-author surface for spawn policy.
 
-Each is tracked, with its re-address trigger, in the canonical [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Antigravity-Limitations) register.
+Each is tracked, with its re-address trigger, in the canonical [Antigravity limitations](Antigravity-Limitations) register.
 
 ## Out-of-scope hosts
 
@@ -72,8 +72,8 @@ Each is tracked, with its re-address trigger, in the canonical [Antigravity limi
 
 ## See also
 
-- [Troubleshooting](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Troubleshooting) — when a host that *should* work stops working.
-- [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Antigravity-Limitations) — the host-gap register.
-- [Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Hooks) — the full hook catalog.
-- [Per-Host Paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Per-Host-Paths) — destinations per kind, per host.
-- [Manifest Schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Manifest-Schema) — the `supported_hosts` declaration.
+- [Troubleshooting](Troubleshooting) — when a host that *should* work stops working.
+- [Antigravity limitations](Antigravity-Limitations) — the host-gap register.
+- [Hooks](Hooks) — the full hook catalog.
+- [Per-Host Paths](Per-Host-Paths) — destinations per kind, per host.
+- [Manifest Schema](Manifest-Schema) — the `supported_hosts` declaration.

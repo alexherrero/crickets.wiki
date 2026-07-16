@@ -27,7 +27,7 @@ These are **roles** — thin layers that compose onto surfaces `development-life
 - `worker` is the persona of a `/work` session — one per worktree, bound to its plan by the worktree-local `.harness/active-plan` marker that `worktree_marker.py` writes once `/work`'s own auto-spawn step has created the worktree, integrated back via the auto-merging PR `finalize_unit.py` opens at the plan's final task.
 - `project-manager` wraps the shipped `/queue-status-lite` read-model.
 
-Because each role is a thin skin, the engine it rides is documented on the surface it wraps — see [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Named-Plans) for the command surface and [Evaluator](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Evaluator) / the agent specs for the agents.
+Because each role is a thin skin, the engine it rides is documented on the surface it wraps — see [Named plans](Named-Plans) for the command surface and [Evaluator](Evaluator) / the agent specs for the agents.
 
 ## Per-role detail
 
@@ -49,7 +49,7 @@ The brief-to-plan authoring persona (full tool access): it turns a brief into an
 - `/plan --stage <slug>` — stage a plan into the inactive `queued-plans/` tier (invisible to `/work` and `/queue-status-lite`).
 - `/plan --activate <slug>` — promote a staged plan to the active `PLAN-<slug>.md` (no-clobber guarded).
 
-This lets `tech-lead` queue several plans and activate them one at a time, feeding the worker pool without singleton collisions. After it stages and activates a named plan, running `/work` against it is what hands the plan to a worktree — `/work`'s own auto-spawn step creates the worktree via the host's native primitive when authorized (an explicit operator instruction, or the durable `isolation.mode: worktree-per-plan` config opt-in — never autonomous, [Developer safety design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-developer-safety)); `tech-lead` produces plans, it does not spawn worktrees itself.
+This lets `tech-lead` queue several plans and activate them one at a time, feeding the worker pool without singleton collisions. After it stages and activates a named plan, running `/work` against it is what hands the plan to a worktree — `/work`'s own auto-spawn step creates the worktree via the host's native primitive when authorized (an explicit operator instruction, or the durable `isolation.mode: worktree-per-plan` config opt-in — never autonomous, [Developer safety design](crickets-developer-safety)); `tech-lead` produces plans, it does not spawn worktrees itself.
 
 > [!NOTE]
 > **`/design` is the shipped upstream step.** The richer author → translate → sequence authoring path (`/design`, `src/design/commands/design.md`) shipped at crickets v3.11.0 (2026-06-14). `tech-lead` authors via `/design` when a brief needs the fuller translate-and-sequence treatment, and drops straight to `/plan` (its original floor) for briefs that don't. `/design`'s output is a topo-ordered set of named plans that `/plan` still feeds one at a time.
@@ -66,7 +66,7 @@ Never fans out parallel implementers — single-threaded execution is the safety
 
 ### `project-manager` (role, read-only)
 
-The read-only coordinator glance — the persona that answers "what's the state of every plan in flight?" It wraps the shipped [`/queue-status-lite`](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/See-Every-Active-Plan) read-model, surfacing across every active plan:
+The read-only coordinator glance — the persona that answers "what's the state of every plan in flight?" It wraps the shipped [`/queue-status-lite`](See-Every-Active-Plan) read-model, surfacing across every active plan:
 
 - the active-plan binding(s) — singleton and/or named `PLAN-<slug>.md`,
 - each plan's progress at a glance,
@@ -81,7 +81,7 @@ Its allowlist is `Read`, `Glob`, `Grep`, and `Bash`, and the Bash is read-only b
 
 ## Related
 
-- [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Named-Plans) — the command surface the roles wrap: `/work`, `/plan`, `/queue-status-lite`, and the auto-spawn / auto-close-out worktree flow inside `/work`.
-- [Run a coordinator-directed worker team](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-A-Coordinator-Directed-Worker-Team) — the playbook that ties the roster together end to end.
-- [Evaluator](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Evaluator) — a companion read-only agent in `development-lifecycle/agents/`; the same tight-allowlist pattern the read-only roles follow.
-- [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-A-Named-Plan) · [See every active plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/See-Every-Active-Plan) — the worker-lifecycle recipes the `worker` and `project-manager` roles drive.
+- [Named plans](Named-Plans) — the command surface the roles wrap: `/work`, `/plan`, `/queue-status-lite`, and the auto-spawn / auto-close-out worktree flow inside `/work`.
+- [Run a coordinator-directed worker team](Run-A-Coordinator-Directed-Worker-Team) — the playbook that ties the roster together end to end.
+- [Evaluator](Evaluator) — a companion read-only agent in `development-lifecycle/agents/`; the same tight-allowlist pattern the read-only roles follow.
+- [Run a named plan](Run-A-Named-Plan) · [See every active plan](See-Every-Active-Plan) — the worker-lifecycle recipes the `worker` and `project-manager` roles drive.

@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Goal:** Enable the four GitHub branch-protection controls that the worktree-per-plan isolation loop assumes — required CI status checks, PR-only merges with squash/rebase, no force-push, and linear history — so concurrent plan workers cannot race on tags or merge order.
-> **Prereqs:** GitHub repository admin access (Settings → Branches); at least one push to `main` so the branch exists; the repo's CI workflows set up (so you can add them as required status checks). See [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/CI-Gates) for the full gate list.
+> **Prereqs:** GitHub repository admin access (Settings → Branches); at least one push to `main` so the branch exists; the repo's CI workflows set up (so you can add them as required status checks). See [CI gates](CI-Gates) for the full gate list.
 
 The worktree-per-plan loop creates one `worktree-<slug>` branch per plan and merges it into `main` via a PR that `finalize_unit.py` opens with auto-merge armed. Two concurrent plan workers can both create a tag pointing to a branch tip — the force-push-on-shared-tag trap — unless `main` is protected. The four controls below make that trap structurally unreachable.
 
@@ -15,7 +15,7 @@ In your GitHub repository: **Settings → Branches → Add branch protection rul
 ### 2. Require status checks before merging
 
 - Enable **"Require status checks to pass before merging"**.
-- Search for and add each CI job as a required status check. For a repository running the standard CI matrix (see [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/CI-Gates)), add:
+- Search for and add each CI job as a required status check. For a repository running the standard CI matrix (see [CI gates](CI-Gates)), add:
   - `validate`
   - `syntax`
   - `pii-guardrails`
@@ -57,6 +57,6 @@ Expected: `allow_force_pushes: false`, `linear_history: true`, status checks lis
 
 ## See also
 
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/CI-Gates) — the full gate battery the required status checks reference
-- [Development lifecycle design — Concurrent-release coordination](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/crickets-development-lifecycle) — why this model was chosen and the re-audit trigger if plan concurrency grows past a handful of simultaneous landers
-- [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan) — how `/work`'s auto-spawn step creates the `worktree-<slug>` branch this protection applies to
+- [CI gates](CI-Gates) — the full gate battery the required status checks reference
+- [Development lifecycle design — Concurrent-release coordination](crickets-development-lifecycle) — why this model was chosen and the re-audit trigger if plan concurrency grows past a handful of simultaneous landers
+- [Run a named plan](Run-A-Named-Plan) — how `/work`'s auto-spawn step creates the `worktree-<slug>` branch this protection applies to

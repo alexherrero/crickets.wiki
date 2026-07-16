@@ -9,7 +9,7 @@ Antigravity (`agy`) lacks a few host surfaces. Your crickets primitives depend o
 | # | Gap | Affected surface | Mitigation | Re-assess when | Status |
 |---|---|---|---|---|---|
 | 1 | **Scheduling / triggers** — no installable trigger path for a shipped plugin | wiki-watcher scheduling | Claude-first scheduling (`/loop` / cron); the watcher *engine* is cross-host | `agy` ships a file-based or plugin-installable scheduled-task surface | 🟡 mitigated |
-| 2 | **Hooks** — no file-based hook surface (Python decorators only) | the six crickets hooks | run Claude-effective; observe-only on Antigravity ([Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Hooks)) | `agy` ships a file-based / plugin-installable hook surface | 🟡 mitigated |
+| 2 | **Hooks** — no file-based hook surface (Python decorators only) | the six crickets hooks | run Claude-effective; observe-only on Antigravity ([Hooks](Hooks)) | `agy` ships a file-based / plugin-installable hook surface | 🟡 mitigated |
 | 3 | **Multi-agent orchestration** — no plugin-author spawn-policy surface | orchestration policy | the sub-agent-as-skill pattern (ship agents the parent can spawn) | `agy` exposes a plugin-author orchestration surface | 🟡 mitigated |
 | 4 | **Scheduled-task durability** — an in-flight scheduled task does not survive an app restart/sleep; it silently transitions to `CANCELED` instead of firing late or catching up | wiki-watcher scheduling · the agentm runner | rely on OS cron/launchd, not Antigravity's native Scheduled Tasks, for anything that must survive the app being closed | `agy` ships a persistence/catch-up guarantee for its scheduled-task primitive | 🟡 mitigated |
 
@@ -27,11 +27,11 @@ Antigravity (`agy`) lacks a few host surfaces. Your crickets primitives depend o
 
 **The gap.** Antigravity hooks are **Python decorators**. You register them at agent creation via `LocalAgentConfig(hooks=[...])`. The host provides nine hook events. These are `on_session_start`, `on_session_end`, `pre_turn`, `post_turn`, `pre_tool_call_decide`, `post_tool_call`, `on_tool_error`, `on_compaction`, and `on_interaction`. They cover most of what Claude Code's file-based hooks do. However, you need Python SDK integration to register them. You cannot ship an `.agents/hooks/` directory. You cannot ship a `hooks.json`.
 
-**Why it matters.** You ship six file-based hooks in crickets. See [Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Hooks). Antigravity runs plugin hooks **observe / side-effect-only**. A veto (exit code) hook is inert there. An inject (stdout) hook is inert there. The `evidence-tracker` and `harness-context` hooks require the Claude-only contract. Therefore, they are Claude-only.
+**Why it matters.** You ship six file-based hooks in crickets. See [Hooks](Hooks). Antigravity runs plugin hooks **observe / side-effect-only**. A veto (exit code) hook is inert there. An inject (stdout) hook is inert there. The `evidence-tracker` and `harness-context` hooks require the Claude-only contract. Therefore, they are Claude-only.
 
 **Mitigation.** You ship the hooks Claude-effective. You run them observe-only on Antigravity. A future Python sidecar (`crickets-hooks-py`?) can translate the file-based hook scripts. It handles SDK decorator registration at agent-author boot.
 
-The `obsidian-vault` plugin's `conflict-merger-session-start` hook provides a concrete instance. It fires its GDrive/DriveFS conflict-file nudge at session boot on Claude Code only. Antigravity lacks a `SessionStart` event. The automatic nudge never fires there. You do **not lose** detection. You only lose the automatic nudge. You provide the plugin's `vault-doctor` skill (`supported_hosts: [claude-code, antigravity]`) as a substitute. You also provide the read-only `doctor_vault.py` `conflicts` check. You run this substitute on demand. See [Obsidian vault backend → Host coverage](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Obsidian-Vault-Backend).
+The `obsidian-vault` plugin's `conflict-merger-session-start` hook provides a concrete instance. It fires its GDrive/DriveFS conflict-file nudge at session boot on Claude Code only. Antigravity lacks a `SessionStart` event. The automatic nudge never fires there. You do **not lose** detection. You only lose the automatic nudge. You provide the plugin's `vault-doctor` skill (`supported_hosts: [claude-code, antigravity]`) as a substitute. You also provide the read-only `doctor_vault.py` `conflicts` check. You run this substitute on demand. See [Obsidian vault backend → Host coverage](Obsidian-Vault-Backend#host-coverage).
 
 **Re-assess when** `agy` ships a file-based or plugin-installable hook surface.
 
@@ -67,7 +67,7 @@ When Antigravity ships the surface a gap's re-assess trigger names:
 
 ## Related
 
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Compatibility) — the supported-hosts contract. It summarizes these gaps and links here.
-- [Hooks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Hooks) — the hook catalog and per-host effectiveness.
-- [Run the wiki-watcher](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-The-Wiki-Watcher) — the watcher. Scheduling gap #1 constrains it.
-- [Wiki-watch config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Wiki-Watch-Config) — the config the watcher reads.
+- [Compatibility](Compatibility) — the supported-hosts contract. It summarizes these gaps and links here.
+- [Hooks](Hooks) — the hook catalog and per-host effectiveness.
+- [Run the wiki-watcher](Run-The-Wiki-Watcher) — the watcher. Scheduling gap #1 constrains it.
+- [Wiki-watch config](Wiki-Watch-Config) — the config the watcher reads.

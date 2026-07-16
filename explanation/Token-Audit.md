@@ -26,7 +26,7 @@ Because a plan's limits reset on a rolling clock, it also groups the cost into f
 | Direction | Plugin | How |
 |---|---|---|
 | Enhances (soft) | — | None. |
-| Enhanced by (soft) | [Status-Line-Meter](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Status-Line-Meter) | Adds a live status-line meter — used-%, 5h-window cost, and floor-share badge — that reuses this plugin's `pricing.py` at runtime and degrades gracefully when it is absent. |
+| Enhanced by (soft) | [Status-Line-Meter](Status-Line-Meter) | Adds a live status-line meter — used-%, 5h-window cost, and floor-share badge — that reuses this plugin's `pricing.py` at runtime and degrades gracefully when it is absent. |
 | Requires (hard) | — | None. Token Audit is fully standalone. |
 | Required by (hard) | — | None. |
 
@@ -35,7 +35,7 @@ Because a plan's limits reset on a rolling clock, it also groups the cost into f
 Token Audit is deliberately narrow, and it will not fit every need. Reach for something else if:
 
 - You want billing across your whole account or team, not one session — this reads a single Claude Code transcript, not your Anthropic invoice.
-- You need continuous, live cost feedback while you work rather than an after-the-fact breakdown — install [Status-Line-Meter](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Status-Line-Meter) for that.
+- You need continuous, live cost feedback while you work rather than an after-the-fact breakdown — install [Status-Line-Meter](Status-Line-Meter) for that.
 - You only want a rough ballpark and don't care about the cache split, the 5-hour windows, or the always-load floor — the full breakdown may be more than a quick glance needs.
 
 ## Reference
@@ -56,7 +56,7 @@ No configuration — the plugin works out of the box. It resolves the session au
 
 ## See also
 
-- [Composition design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-composition) · [Token-audit design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-token-audit) — the deeper design.
-- [Status-Line-Meter](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Status-Line-Meter) — the live-metering companion that builds on this plugin.
+- [Composition design](crickets-composition) · [Token-audit design](crickets-token-audit) — the deeper design.
+- [Status-Line-Meter](Status-Line-Meter) — the live-metering companion that builds on this plugin.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

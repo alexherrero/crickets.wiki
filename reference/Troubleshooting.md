@@ -18,9 +18,9 @@ Find your symptom here when something stops working. Follow the steps. Jump to t
 ## A plugin isn't loading (or a command/skill is missing)
 
 1. Confirm the plugin is installed and enabled. Run `claude plugin list`. It must show the plugin. Nothing lands in `.claude/` in the v3 model. Everything runs from the plugin.
-2. Re-sync the plugin. Run `claude plugin install <plugin>@crickets`. Run `claude plugin marketplace update crickets` first if the marketplace is stale. On Antigravity, reinstall by path against `dist/antigravity/plugins/<plugin>` ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Install-Into-Project)).
-3. Check your path if you develop locally with `--plugin-dir`. It must point at the **generated** plugin (`dist/claude-code/plugins/<plugin>`). It must not point at `src/`. Regenerate the plugin after you make edits ([Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Modify-A-Plugin)).
-4. Check a primitive's `supported_hosts:` if it is missing on one host only. The generator only emits it for the hosts it declares ([Manifest schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Manifest-Schema)).
+2. Re-sync the plugin. Run `claude plugin install <plugin>@crickets`. Run `claude plugin marketplace update crickets` first if the marketplace is stale. On Antigravity, reinstall by path against `dist/antigravity/plugins/<plugin>` ([Install crickets plugins](Install-Into-Project)).
+3. Check your path if you develop locally with `--plugin-dir`. It must point at the **generated** plugin (`dist/claude-code/plugins/<plugin>`). It must not point at `src/`. Regenerate the plugin after you make edits ([Modify a plugin](Modify-A-Plugin)).
+4. Check a primitive's `supported_hosts:` if it is missing on one host only. The generator only emits it for the hosts it declares ([Manifest schema](Manifest-Schema)).
 5. **Shows `✘ failed to load` after an upgrade** means the plugin was **renamed or removed**. For example, `wiki-maintenance` became `wiki` in the AG Wave A rename wave, v3.24.0. This reversed an earlier `wiki` to `wiki-maintenance` rename from v3.2.0 for this same plugin. The old install points at a name the marketplace no longer offers. Uninstall the old name and install the new one:
    ```bash
    claude plugin uninstall <old>@crickets && claude plugin install <new>@crickets
@@ -30,8 +30,8 @@ Find your symptom here when something stops working. Follow the steps. Jump to t
 ## A hook didn't fire
 
 - **On Claude Code:** Confirm the plugin shows in `claude plugin list`. Hooks run from `${CLAUDE_PLUGIN_ROOT}/hooks/…`. A stale install means stale hooks. Re-sync the plugin.
-- **On Antigravity:** Plugin hooks run **observe / side-effect-only**. A hook whose value is a veto (exit code) or an inject (stdout) runs but does nothing. That behavior belongs to the host, not a bug. Check the hook matrix in [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Compatibility) to see which hooks are effective where.
-- The `developer-safety` trio (kill-switch / steer / commit-on-stop) has its own checks. Find trigger-file shapes, ordering, and the auto-save no-op cases on [its plugin page](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Safety).
+- **On Antigravity:** Plugin hooks run **observe / side-effect-only**. A hook whose value is a veto (exit code) or an inject (stdout) runs but does nothing. That behavior belongs to the host, not a bug. Check the hook matrix in [Compatibility](Compatibility) to see which hooks are effective where.
+- The `developer-safety` trio (kill-switch / steer / commit-on-stop) has its own checks. Find trigger-file shapes, ordering, and the auto-save no-op cases on [its plugin page](Developer-Safety).
 
 ## A host update broke something
 
@@ -40,7 +40,7 @@ A host release can change its plugin surface. This includes paths, the manifest 
 1. **Check the host's release notes** for plugin-surface changes.
 2. **Reproduce cheaply**. Run `claude plugin validate dist/claude-code/plugins/<plugin>`. Alternatively, load it with `--plugin-dir`. Use the `agy` path-install on Antigravity.
 3. **Fix at the right layer**. Host-specifics live in the generator's **per-host emitters** (`scripts/emit_claude.py` / `emit_antigravity.py`). A surface change is usually a one-place emitter fix. Narrow the affected primitive's `supported_hosts:` if the host *dropped* a capability instead.
-4. **Regenerate, dogfood, commit `src/` + `dist/` together** ([Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Modify-A-Plugin)). Record any Antigravity gap with a re-address trigger in [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Antigravity-Limitations).
+4. **Regenerate, dogfood, commit `src/` + `dist/` together** ([Modify a plugin](Modify-A-Plugin)). Record any Antigravity gap with a re-address trigger in [Antigravity limitations](Antigravity-Limitations).
 
 ## A custom agent's declared tools aren't honored
 
@@ -53,7 +53,7 @@ Symptom: You dispatch a plugin-defined custom agent (e.g. `development-lifecycle
 ## CI is red
 
 1. Click the Badge. Go to the Actions tab. Click the failing OS. Find the failing step. Steps are named after gates.
-2. Reproduce locally. Run `bash scripts/check-all.sh`. This runs the same gates ([CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/CI-Gates)).
+2. Reproduce locally. Run `bash scripts/check-all.sh`. This runs the same gates ([CI gates](CI-Gates)).
 3. Use these per-gate quick answers:
    - **generate drift** means you edited `src/` (or `dist/` by hand) without regenerating. Run `python3 scripts/generate.py build`. Commit both.
    - **check-wiki** findings name the rule and the line. Fix the page, not the linter.
@@ -62,16 +62,16 @@ Symptom: You dispatch a plugin-defined custom agent (e.g. `development-lifecycle
 
 ## The wiki published wrong
 
-- **A page shows the wrong content.** This is almost certainly a case-insensitive basename collision. The `check-wiki` rule-g and the deploy job both guard it. Check the failing run first ([Wiki design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-wiki)).
+- **A page shows the wrong content.** This is almost certainly a case-insensitive basename collision. The `check-wiki` rule-g and the deploy job both guard it. Check the failing run first ([Wiki design](crickets-wiki)).
 - **Nav/sidebar looks stale.** The wiki re-mirrors on every push that touches `wiki/**`. A bad publish self-heals on the next green push.
 
 ## The wiki-watcher did nothing
 
-That is usually correct behavior. It is opt-in and cooldown-gated. Check these in order: the device toggle, the per-repo marker, `gh` availability, and the cooldown window. Read [Wiki Watch Config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Wiki-Watch-Config) for the contract. Follow [Run the wiki-watcher](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-The-Wiki-Watcher) for the walkthrough.
+That is usually correct behavior. It is opt-in and cooldown-gated. Check these in order: the device toggle, the per-repo marker, `gh` availability, and the cooldown window. Read [Wiki Watch Config](Wiki-Watch-Config) for the contract. Follow [Run the wiki-watcher](Run-The-Wiki-Watcher) for the walkthrough.
 
 ## Related
 
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Compatibility) — Read what is supposed to work where, before you debug it.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/CI-Gates) — Learn the gate battery and the drill-down path.
-- [Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Modify-A-Plugin) — Understand the edit, generate, and dogfood loop where most fixes end.
-- [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Antigravity-Limitations) — Read the known host gaps. Check this before you debug an AG-only symptom.
+- [Compatibility](Compatibility) — Read what is supposed to work where, before you debug it.
+- [CI gates](CI-Gates) — Learn the gate battery and the drill-down path.
+- [Modify a plugin](Modify-A-Plugin) — Understand the edit, generate, and dogfood loop where most fixes end.
+- [Antigravity limitations](Antigravity-Limitations) — Read the known host gaps. Check this before you debug an AG-only symptom.

@@ -19,7 +19,7 @@ When you install `development-lifecycle`, these reviewers run automatically at t
 
 | Direction | Plugin | How |
 |---|---|---|
-| Enhances (soft) | [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Development-Lifecycle) | Runs the adversarial reviewers at `/review` and guards `/work`'s checkbox flips — only when both are installed. |
+| Enhances (soft) | [Development Lifecycle](Development-Lifecycle) | Runs the adversarial reviewers at `/review` and guards `/work`'s checkbox flips — only when both are installed. |
 | Enhanced by (soft) | — | None. |
 | Requires (hard) | — | None. Code Review is fully standalone. |
 | Required by (hard) | — | None. |
@@ -57,9 +57,9 @@ You do not need to configure anything. The plugin works out of the box.
 
 ## See also
 
-- [First code review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/01-First-Code-Review) — the tutorial.
-- [Review a change](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Use-Code-Review) · [Simplify a diff](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Simplify-A-Diff) · [In-flight decision review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Use-Doubt-Review) — the how-tos.
-- [Why adversarial review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Why-Adversarial-Review) — why the assume-bugs framing works.
-- [Code-review design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-code-review) · [Composition design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-composition) — the deeper design.
+- [First code review](01-First-Code-Review) — the tutorial.
+- [Review a change](Use-Code-Review) · [Simplify a diff](Simplify-A-Diff) · [In-flight decision review](Use-Doubt-Review) — the how-tos.
+- [Why adversarial review](Why-Adversarial-Review) — why the assume-bugs framing works.
+- [Code-review design](crickets-code-review) · [Composition design](crickets-composition) — the deeper design.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

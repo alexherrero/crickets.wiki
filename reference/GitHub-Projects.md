@@ -25,9 +25,9 @@ Each item gets a short, dated summary from a fixed set of templates, and every w
 
 | Direction | Plugin | How |
 |---|---|---|
-| Enhances (soft) | [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Development-Lifecycle) | Its `/plan`, `/work`, `/release`, and `/bugfix` phases emit board updates as they run — gated on the `board-sync` capability, and a no-op when this plugin is absent. |
+| Enhances (soft) | [Development Lifecycle](Development-Lifecycle) | Its `/plan`, `/work`, `/release`, and `/bugfix` phases emit board updates as they run — gated on the `board-sync` capability, and a no-op when this plugin is absent. |
 | Enhanced by (soft) | — | None. |
-| Requires (hard) | [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Development-Lifecycle) | Declared in `group.yaml` (`requires: [development-lifecycle]`); the phases the board sync hangs off live there. |
+| Requires (hard) | [Development Lifecycle](Development-Lifecycle) | Declared in `group.yaml` (`requires: [development-lifecycle]`); the phases the board sync hangs off live there. |
 | Required by (hard) | — | None. |
 
 ### Why not
@@ -156,11 +156,11 @@ The gate surfaces four kinds of drift: an item with no issue yet, an issue missi
 
 ## See also
 
-- [One-way vault-to-board synthesis](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/One-Way-Vault-To-Board-Synthesis) — the *why*: one-way deterministic synthesis, the vault-as-source-of-truth, and the meta-loop.
-- [Sync a project board](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Sync-A-Project-Board) — the operator recipe for a board sync + the inaugural backfill.
-- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Development-Lifecycle) — the base plugin `github-projects` requires; the phase commands that emit board updates.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/CI-Gates) — the gate battery `check_project_sync.py` joins.
-- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Plugin-Anatomy) — what a crickets plugin's `scripts/` payload is.
-- [GitHub Projects design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-github-projects) — the locked design calls (the taxonomy, materialization, field schema, silent-source, and surface) and the why-not-the-alternative for each.
+- [One-way vault-to-board synthesis](One-Way-Vault-To-Board-Synthesis) — the *why*: one-way deterministic synthesis, the vault-as-source-of-truth, and the meta-loop.
+- [Sync a project board](Sync-A-Project-Board) — the operator recipe for a board sync + the inaugural backfill.
+- [Development Lifecycle](Development-Lifecycle) — the base plugin `github-projects` requires; the phase commands that emit board updates.
+- [CI gates](CI-Gates) — the gate battery `check_project_sync.py` joins.
+- [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin's `scripts/` payload is.
+- [GitHub Projects design](crickets-github-projects) — the locked design calls (the taxonomy, materialization, field schema, silent-source, and surface) and the why-not-the-alternative for each.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

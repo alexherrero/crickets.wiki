@@ -2,9 +2,9 @@
 
 > [!NOTE]
 > **Goal:** Stand up a repo's `wiki/` from nothing — the six-section folder structure plus the CI that lints and publishes it — with one idempotent, preview-first command.
-> **Prereqs:** the `wiki-maintenance` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); run from the target repo's root; `git`, and — for visibility detection + publishing — an authenticated `gh` and a wiki enabled on the repo.
+> **Prereqs:** the `wiki-maintenance` plugin installed ([Install crickets plugins](Install-Into-Project)); run from the target repo's root; `git`, and — for visibility detection + publishing — an authenticated `gh` and a wiki enabled on the repo.
 
-`wiki-init` is an **agent action**, not an install hook — plugins have no target-repo install step, so you run the bundled scaffolder yourself. It's **idempotent + preview-first**: it fills only what's missing, never overwrites an operator-authored page, and a second run is a no-op. The companion that keeps the wiki current afterward is the [wiki-watcher](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-The-Wiki-Watcher).
+`wiki-init` is an **agent action**, not an install hook — plugins have no target-repo install step, so you run the bundled scaffolder yourself. It's **idempotent + preview-first**: it fills only what's missing, never overwrites an operator-authored page, and a second run is a no-op. The companion that keeps the wiki current afterward is the [wiki-watcher](Run-The-Wiki-Watcher).
 
 ## Steps
 
@@ -17,7 +17,7 @@
    It prints the gap-fill plan and writes nothing. On Claude Code, `/wiki-init` runs this for you.
 
 2. **Read the plan.** It has two halves:
-   - **Scaffold** — the section folders (the six-section frame by default: `how-to · reference · architecture · designs · explanation · operational`), each with a `<!-- mode: index -->` landing and a per-folder `_Sidebar.md`, plus the curated `Home.md` and root `_Sidebar.md`. Two of the six are **conditional** — `architecture/` renders only when the repo declares components in a [`wiki/architecture.yml` manifest](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Declare-Architecture), `operational/` only on a non-public wiki — so a public repo with no manifest scaffolds four. The scaffold is **gate-passing by construction** (zero hard `check-wiki` issues on a fresh `wiki/`).
+   - **Scaffold** — the section folders (the six-section frame by default: `how-to · reference · architecture · designs · explanation · operational`), each with a `<!-- mode: index -->` landing and a per-folder `_Sidebar.md`, plus the curated `Home.md` and root `_Sidebar.md`. Two of the six are **conditional** — `architecture/` renders only when the repo declares components in a [`wiki/architecture.yml` manifest](Declare-Architecture), `operational/` only on a non-public wiki — so a public repo with no manifest scaffolds four. The scaffold is **gate-passing by construction** (zero hard `check-wiki` issues on a fresh `wiki/`).
    - **CI** — one workflow, `.github/workflows/wiki-sync.yml` (named **`[W] Update Wiki`**), and the vendored gate `.github/scripts/check-wiki.py`.
 
    Every line is an **add** (`+`) or a **kept existing** (`=`) — it never lists an overwrite.
@@ -44,9 +44,9 @@
 
 ## Related
 
-- [Wiki-Maintenance plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Wiki-Maintenance) — the plugin that bundles `wiki-init`, the gate, and the watcher.
-- [Maintain a wiki — wiki-watcher](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-The-Wiki-Watcher) — keep the provisioned wiki in sync after scaffolding.
-- [Provisioning design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/crickets-wiki) — why provisioning joins authoring, and the gate-distribution split (reference for the agent, vendor for CI).
-- [Declare a project's Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Declare-Architecture) — write the `wiki/architecture.yml` that grows the scaffolded `architecture/` section.
-- [Wiki design — six-section wiki taxonomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/crickets-wiki) — why the frame is fixed at six, and the two conditional-section gates.
-- [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project) — get `wiki-maintenance` onto your host.
+- [Wiki-Maintenance plugin](Wiki-Maintenance) — the plugin that bundles `wiki-init`, the gate, and the watcher.
+- [Maintain a wiki — wiki-watcher](Run-The-Wiki-Watcher) — keep the provisioned wiki in sync after scaffolding.
+- [Provisioning design](crickets-wiki) — why provisioning joins authoring, and the gate-distribution split (reference for the agent, vendor for CI).
+- [Declare a project's Architecture](Declare-Architecture) — write the `wiki/architecture.yml` that grows the scaffolded `architecture/` section.
+- [Wiki design — six-section wiki taxonomy](crickets-wiki) — why the frame is fixed at six, and the two conditional-section gates.
+- [Install crickets plugins](Install-Into-Project) — get `wiki-maintenance` onto your host.

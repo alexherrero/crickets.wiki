@@ -4,7 +4,7 @@
 > **Goal:** Install the crickets plugins into Claude Code and/or Antigravity as native host plugins.
 > **Prereqs:** `claude` (Claude Code) and/or `agy` (Antigravity) on your PATH; `git`. No clone needed for the one-liner or the Claude marketplace.
 
-crickets ships as **native host plugins** generated from one source; the old `install.sh` dispatcher is gone ([Build system design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/crickets-build-system)). There are six:
+crickets ships as **native host plugins** generated from one source; the old `install.sh` dispatcher is gone ([Build system design](crickets-build-system)). There are six:
 
 | Plugin | Standalone? | What it adds |
 |---|---|---|
@@ -65,10 +65,10 @@ claude plugin list      # the @crickets plugins, enabled (user scope)
 agy plugin list         # the imported plugins
 ```
 
-Some plugins have limited compatibility on Antigravity — see [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Compatibility) for the per-plugin details.
+Some plugins have limited compatibility on Antigravity — see [Compatibility](Compatibility) for the per-plugin details.
 
 ## See also
 
-- [Using code review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/01-First-Code-Review) — a hands-on first run of one plugin.
-- [Modify a crickets plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Modify-A-Plugin) — the source → generate → dogfood loop.
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Compatibility) — the per-host component + hook matrix.
+- [Using code review](01-First-Code-Review) — a hands-on first run of one plugin.
+- [Modify a crickets plugin](Modify-A-Plugin) — the source → generate → dogfood loop.
+- [Compatibility](Compatibility) — the per-host component + hook matrix.

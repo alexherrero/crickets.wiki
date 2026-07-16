@@ -3,7 +3,7 @@
 
 > [!NOTE]
 > **Goal:** Run individual plan tasks inside their own git worktrees so each task's changes are fully isolated — rollback and CI granularity at the task level, not the plan level.
-> **Prereqs:** `development-lifecycle` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); `isolation.mode: worktree-per-task` set in `.harness/project.json`; tasks to isolate marked `**Isolated:** true` in `PLAN.md`.
+> **Prereqs:** `development-lifecycle` plugin installed ([Install crickets plugins](Install-Into-Project)); `isolation.mode: worktree-per-task` set in `.harness/project.json`; tasks to isolate marked `**Isolated:** true` in `PLAN.md`.
 
 ## When to use this
 
@@ -72,7 +72,7 @@ For non-isolated tasks, step 2.5 exits 1 and `/work` proceeds directly — no wo
 
 ## Related
 
-- [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan) — plan-level worktree isolation: `/work`'s own auto-spawn, gated on `isolation.mode: worktree-per-plan`.
-- [Run a coordinator-directed worker team](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Coordinator-Directed-Worker-Team) — multi-worker parallel execution.
-- [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Named-Plans) — how plan slugs and `.harness/active-plan` bind workers to plans.
-- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Development-Lifecycle) — full primitive reference.
+- [Run a named plan](Run-A-Named-Plan) — plan-level worktree isolation: `/work`'s own auto-spawn, gated on `isolation.mode: worktree-per-plan`.
+- [Run a coordinator-directed worker team](Run-A-Coordinator-Directed-Worker-Team) — multi-worker parallel execution.
+- [Named plans](Named-Plans) — how plan slugs and `.harness/active-plan` bind workers to plans.
+- [Development Lifecycle](../reference/Development-Lifecycle) — full primitive reference.

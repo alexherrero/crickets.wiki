@@ -3,7 +3,7 @@
 
 ## Architecture
 
-Status Line Meter keeps a small live gauge in the corner of your Claude Code session, so you always have a rough sense of where you stand without pausing to run a report. At a glance you see how much of the context window you have burned through and roughly what the session is costing, updated after every response. It is the ambient, always-on companion to a full cost breakdown: not the detailed report, just the number you want in your peripheral vision while you work. Installing the plugin gets the script in place; because only one command can own Claude Code's status line at a time, you still point `.claude/settings.json`'s `statusLine` at it yourself — a one-line, one-time step (see [Wire The Status Line](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Wire-The-Status-Line)) — after which it quietly gains its cost readings when Token-Audit is installed alongside it.
+Status Line Meter keeps a small live gauge in the corner of your Claude Code session, so you always have a rough sense of where you stand without pausing to run a report. At a glance you see how much of the context window you have burned through and roughly what the session is costing, updated after every response. It is the ambient, always-on companion to a full cost breakdown: not the detailed report, just the number you want in your peripheral vision while you work. Installing the plugin gets the script in place; because only one command can own Claude Code's status line at a time, you still point `.claude/settings.json`'s `statusLine` at it yourself — a one-line, one-time step (see [Wire The Status Line](Wire-The-Status-Line)) — after which it quietly gains its cost readings when Token-Audit is installed alongside it.
 
 ### Diagram
 
@@ -21,7 +21,7 @@ The cost figures lean on Token-Audit's pricing, so the two cost badges appear on
 
 | Direction | Plugin | How |
 |---|---|---|
-| Enhances (soft) | [Token-Audit](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Token-Audit) | Adds live, continuous metering in the status line, reusing `token-audit`'s `pricing.py` for the cost and floor-share badges — only when both are installed. |
+| Enhances (soft) | [Token-Audit](Token-Audit) | Adds live, continuous metering in the status line, reusing `token-audit`'s `pricing.py` for the cost and floor-share badges — only when both are installed. |
 | Enhanced by (soft) | — | None. |
 | Requires (hard) | — | None. Status Line Meter is fully standalone; without `token-audit` it renders the used-percentage alone. |
 | Required by (hard) | — | None. |
@@ -46,11 +46,11 @@ Each primitive links to the source that implements it.
 
 ### Configuration
 
-Two layers. The used-%, cost, and floor-share badges need no configuration beyond wiring the script into `statusLine` (see [Wire The Status Line](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Wire-The-Status-Line)) — the script reads the status-line payload Claude Code hands it and discovers `token-audit`'s `pricing.py` at runtime (`token-audit` unlocks the cost and floor-share badges; without it you still get the used-percentage). The fourth badge — the 5-hour/weekly budget readout — is opt-in on top of that: set `CRICKETS_BUDGET_5H` and/or `CRICKETS_BUDGET_WEEKLY` (USD ceilings) to turn it on; `CRICKETS_SESSION_COST_LOG` overrides where it reads logged per-message cost records from (a temp-dir default otherwise). No ceiling configured means the badge stays off, exactly like every other badge's graceful-skip.
+Two layers. The used-%, cost, and floor-share badges need no configuration beyond wiring the script into `statusLine` (see [Wire The Status Line](Wire-The-Status-Line)) — the script reads the status-line payload Claude Code hands it and discovers `token-audit`'s `pricing.py` at runtime (`token-audit` unlocks the cost and floor-share badges; without it you still get the used-percentage). The fourth badge — the 5-hour/weekly budget readout — is opt-in on top of that: set `CRICKETS_BUDGET_5H` and/or `CRICKETS_BUDGET_WEEKLY` (USD ceilings) to turn it on; `CRICKETS_SESSION_COST_LOG` overrides where it reads logged per-message cost records from (a temp-dir default otherwise). No ceiling configured means the badge stays off, exactly like every other badge's graceful-skip.
 
 ## See also
 
-- [Wire The Status Line](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Wire-The-Status-Line) — the one-time `.claude/settings.json` step every status-line plugin needs.
-- [Token-Audit](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Token-Audit) — the full cost-breakdown skill this plugin meters live.
+- [Wire The Status Line](Wire-The-Status-Line) — the one-time `.claude/settings.json` step every status-line plugin needs.
+- [Token-Audit](Token-Audit) — the full cost-breakdown skill this plugin meters live.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

@@ -11,5 +11,5 @@ The reason is failure-mode coverage. A neutral review optimizes for plausibility
 
 ## Related
 
-- [Why deterministic gates run first](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Why-Deterministic-Gates) — the gate that runs before any LLM review.
-- [Purpose and scope](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Purpose-And-Scope)
+- [Why deterministic gates run first](Why-Deterministic-Gates) — the gate that runs before any LLM review.
+- [Purpose and scope](Purpose-And-Scope)

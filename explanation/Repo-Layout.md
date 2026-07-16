@@ -21,16 +21,16 @@ crickets/
 
 ## The two trees that matter
 
-- **`src/<group>/`** is where you work — one folder per plugin, primitives inside. [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Plugin-Anatomy) covers the shape; [Manifest schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Manifest-Schema) the contracts.
-- **`dist/<host>/plugins/<group>/`** is what ships — generated, committed, and drift-gated (`generate.py check` fails CI if it doesn't match a fresh build). Never hand-edit it; the loop is always edit `src/` → `python3 scripts/generate.py build` → commit both ([Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Modify-A-Plugin)).
+- **`src/<group>/`** is where you work — one folder per plugin, primitives inside. [Plugin anatomy](Plugin-Anatomy) covers the shape; [Manifest schema](Manifest-Schema) the contracts.
+- **`dist/<host>/plugins/<group>/`** is what ships — generated, committed, and drift-gated (`generate.py check` fails CI if it doesn't match a fresh build). Never hand-edit it; the loop is always edit `src/` → `python3 scripts/generate.py build` → commit both ([Modify a plugin](Modify-A-Plugin)).
 
 ## Everything else
 
-- **`scripts/`** — the generator and the gate battery (`check-all.sh` runs it all — [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/CI-Gates)).
+- **`scripts/`** — the generator and the gate battery (`check-all.sh` runs it all — [CI gates](CI-Gates)).
 - **`.claude-plugin/` + `.agents/plugins/`** — the repo-root marketplace pointers each host reads.
 - **`bootstrap.sh`** — installs the recommended plugin set in one line; only ever calls the hosts' native `plugin install`.
 - **`src/privacy/templates/hooks/pre-push`** — the PII enforcer a clone copies into `.git/hooks/` ([CONTRIBUTING](https://github.com/alexherrero/crickets/blob/main/CONTRIBUTING.md)).
-- **`wiki/`** — this documentation, published to the GitHub wiki on every push ([Wiki design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-wiki)).
+- **`wiki/`** — this documentation, published to the GitHub wiki on every push ([Wiki design](crickets-wiki)).
 
 ## Forward-owned library code (dark registry)
 
@@ -40,12 +40,12 @@ crickets keeps this convention as a markdown table because there is no scorecard
 
 | Code | Current owner | Registered future owner | Note |
 |---|---|---|---|
-| `src/maintenance/scripts/agentm_bridge.py` (+ sibling library scripts under `src/maintenance/scripts/`) | `maintenance` plugin (crickets) | FRIDAY F1 | Cross-plugin agentm-reaching library code — see [Coordinator-Roles](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Coordinator-Roles) for the pattern's shape. |
-| `src/research/scripts/agentm_bridge.py` (+ sibling library scripts under `src/research/scripts/`) | `research` plugin (crickets) | FRIDAY F1 | Same pattern; `research`'s design already names the personal-knowledge-management trajectory FRIDAY converges on ([crickets-research](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-research)). |
+| `src/maintenance/scripts/agentm_bridge.py` (+ sibling library scripts under `src/maintenance/scripts/`) | `maintenance` plugin (crickets) | FRIDAY F1 | Cross-plugin agentm-reaching library code — see [Coordinator-Roles](Coordinator-Roles) for the pattern's shape. |
+| `src/research/scripts/agentm_bridge.py` (+ sibling library scripts under `src/research/scripts/`) | `research` plugin (crickets) | FRIDAY F1 | Same pattern; `research`'s design already names the personal-knowledge-management trajectory FRIDAY converges on ([crickets-research](crickets-research)). |
 
 ## Related
 
-- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Plugin-Anatomy) — the structure inside `src/<group>/` and a generated plugin.
-- [Per-Host Paths](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Per-Host-Paths) — where each primitive kind lands, per host.
-- [Modify a plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Modify-A-Plugin) — the edit → generate → dogfood loop.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/CI-Gates) — the gate battery the repo runs.
+- [Plugin anatomy](Plugin-Anatomy) — the structure inside `src/<group>/` and a generated plugin.
+- [Per-Host Paths](Per-Host-Paths) — where each primitive kind lands, per host.
+- [Modify a plugin](Modify-A-Plugin) — the edit → generate → dogfood loop.
+- [CI gates](CI-Gates) — the gate battery the repo runs.

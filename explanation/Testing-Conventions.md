@@ -23,7 +23,7 @@ Together they cover both the reflex and the practice — the split-second you re
 |---|---|---|
 | Enhances (soft) | — | None. |
 | Enhanced by (soft) | — | None. |
-| Requires (hard) | [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Development-Lifecycle) | Testing Conventions builds on the development-lifecycle base — both plugins must be enabled for the skill and rule to load. |
+| Requires (hard) | [Development Lifecycle](Development-Lifecycle) | Testing Conventions builds on the development-lifecycle base — both plugins must be enabled for the skill and rule to load. |
 | Required by (hard) | — | None. |
 
 ### Why not
@@ -52,7 +52,7 @@ No configuration — the plugin works out of the box.
 ## See also
 
 - [Testing strategy audit](https://github.com/alexherrero/crickets/blob/main/src/code-review/skills/testing-strategy/SKILL.md) — the `code-review` companion that audits a diff for missing test types.
-- [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Code-Review) — the adversarial review plugin this pairs with at review time.
-- [Conventions design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-conventions) — the deeper design, including the planned merge of `testing-conventions` and `releasing-conventions` into a single `conventions` plugin.
+- [Code Review](Code-Review) — the adversarial review plugin this pairs with at review time.
+- [Conventions design](crickets-conventions) — the deeper design, including the planned merge of `testing-conventions` and `releasing-conventions` into a single `conventions` plugin.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

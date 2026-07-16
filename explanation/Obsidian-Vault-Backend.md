@@ -5,7 +5,7 @@
 
 Obsidian Vault lets your agent keep its memory inside your own Obsidian vault instead of a store buried in a device-local folder. Everything the agent learns lands as plain Markdown you can open, read, and edit in Obsidian — and because the vault lives on Google Drive, that memory follows you from one device to the next. It also knows how to cope with the mess cloud sync leaves behind, spotting the conflict and duplicate files Drive scatters around so your memory stays clean. This is a storage backend the memory engine picks up and runs on its own, so nothing in your normal workflow calls it directly. It stands alone — it needs no other plugin, only a vault to point at.
 
-_This plugin is the sole vault-backend implementation — the agentm kernel's built-in vault backend was deleted at the V5-3 cutover (agentm v5.5.0, 2026-06-17; see agentm's `scripts/backend_selection.py:32`). It's opt-in via `storage.backend=vault` (see [Install the vault backend](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Install-The-Vault-Backend))._
+_This plugin is the sole vault-backend implementation — the agentm kernel's built-in vault backend was deleted at the V5-3 cutover (agentm v5.5.0, 2026-06-17; see agentm's `scripts/backend_selection.py:32`). It's opt-in via `storage.backend=vault` (see [Install the vault backend](Install-The-Vault-Backend))._
 
 ### Diagram
 
@@ -66,7 +66,7 @@ The engine talks to every storage backend through the same small set of operatio
 | syncs across devices | yes — through Google Drive |
 | conflict strategy | a whole-file merge for Drive's conflicted copies |
 
-These per-operation contracts are locked and test-covered by the dedicated `obsidian-vault-conformance` CI job (see [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/CI-Gates)).
+These per-operation contracts are locked and test-covered by the dedicated `obsidian-vault-conformance` CI job (see [CI gates](CI-Gates)).
 
 ### How the engine finds and uses it
 
@@ -74,7 +74,7 @@ The engine discovers the plugin by looking in a known place under your plugin-in
 
 ### What's live
 
-The backend is fully live — the sole vault-backend implementation since the V5-3 cutover (agentm v5.5.0, 2026-06-17). Beyond the `vault-doctor` health check and conflict detection, it serves as the actual memory store: it stores and reads back your Markdown exactly, and it correctly refuses a write when another session changed the same file first (the concurrency guard). The dedicated `obsidian-vault-conformance` CI job runs the conformance + discovery + doctor suites against a checked-out agentm kernel on every push (Linux + Windows) — see [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/CI-Gates). The full contract is described in the [obsidian-vault design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-obsidian-vault).
+The backend is fully live — the sole vault-backend implementation since the V5-3 cutover (agentm v5.5.0, 2026-06-17). Beyond the `vault-doctor` health check and conflict detection, it serves as the actual memory store: it stores and reads back your Markdown exactly, and it correctly refuses a write when another session changed the same file first (the concurrency guard). The dedicated `obsidian-vault-conformance` CI job runs the conformance + discovery + doctor suites against a checked-out agentm kernel on every push (Linux + Windows) — see [CI gates](CI-Gates). The full contract is described in the [obsidian-vault design](crickets-obsidian-vault).
 
 ### Host coverage
 
@@ -83,7 +83,7 @@ The backend is fully live — the sole vault-backend implementation since the V5
 | Claude Code | yes — fires at session start | reachable automatically and on demand |
 | Antigravity | no — there's no session-start event to hang it on | reachable on demand, through the `vault-doctor` check |
 
-On Antigravity you don't lose conflict detection — only the automatic nudge. The `vault-doctor` skill and its conflict check work on both hosts. See the [Antigravity limitations register](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Antigravity-Limitations) for the host-gap context.
+On Antigravity you don't lose conflict detection — only the automatic nudge. The `vault-doctor` skill and its conflict check work on both hosts. See the [Antigravity limitations register](Antigravity-Limitations#2--hooks) for the host-gap context.
 
 ### Configuration
 
@@ -91,10 +91,10 @@ The vault location is resolved at runtime, not baked into the plugin. The engine
 
 ## See also
 
-- [Install the vault backend](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Install-The-Vault-Backend) — install the plugin and point the engine at your vault.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/CI-Gates) — the gate battery this backend's conformance suite runs in.
-- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Plugin-Anatomy) — what a crickets plugin's `scripts/` payload is.
-- [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Antigravity-Limitations) — why the automatic session-start nudge is Claude-only, and the host-gap register it belongs to.
-- [obsidian-vault design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-obsidian-vault) · [vault-git design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-vault-git) — the deeper design.
+- [Install the vault backend](Install-The-Vault-Backend) — install the plugin and point the engine at your vault.
+- [CI gates](CI-Gates) — the gate battery this backend's conformance suite runs in.
+- [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin's `scripts/` payload is.
+- [Antigravity limitations](Antigravity-Limitations) — why the automatic session-start nudge is Claude-only, and the host-gap register it belongs to.
+- [obsidian-vault design](crickets-obsidian-vault) · [vault-git design](crickets-vault-git) — the deeper design.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

@@ -61,7 +61,7 @@ It checks four drift kinds: `create`, `missing`, `update`, and `orphan`. `tests-
 
 ## See also
 
-- [GitHub Projects plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/GitHub-Projects) — the reference for the config schema, Type taxonomy, templates, field schema, and the write path.
-- [One-way vault-to-board synthesis](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/One-Way-Vault-To-Board-Synthesis) — why this is one-way and deterministic.
-- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Development-Lifecycle) — the base plugin whose phase commands emit board updates.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/CI-Gates) — the gate battery the drift gate joins.
+- [GitHub Projects plugin](GitHub-Projects) — the reference for the config schema, Type taxonomy, templates, field schema, and the write path.
+- [One-way vault-to-board synthesis](One-Way-Vault-To-Board-Synthesis) — why this is one-way and deterministic.
+- [Development Lifecycle](Development-Lifecycle) — the base plugin whose phase commands emit board updates.
+- [CI gates](CI-Gates) — the gate battery the drift gate joins.

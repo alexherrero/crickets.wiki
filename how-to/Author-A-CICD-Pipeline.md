@@ -5,7 +5,7 @@
 
 > [!NOTE]
 > **Goal:** Author or modify a CI/CD pipeline that moves quality gates as early as possible (Shift Left), makes the pipeline fast enough that smaller-diff deploys become the natural cadence (Faster is Safer), and eliminates any "ship anyway" bypass path.
-> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); a CI/CD config file to create or modify (e.g., `.github/workflows/`, `.gitlab-ci.yml`).
+> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](Install-Into-Project)); a CI/CD config file to create or modify (e.g., `.github/workflows/`, `.gitlab-ci.yml`).
 
 `/ci-cd` enforces four principles:
 
@@ -67,6 +67,6 @@ Common rationalizations that signal a pipeline design problem (from `src/develop
 
 ## See also
 
-- [Development Lifecycle plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Development-Lifecycle) — the plugin that ships `/ci-cd`.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/CI-Gates) — the reference for the crickets project's own gate battery.
-- [How to run a pre-launch readiness gate with /launch](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Add-Launch-Readiness-Gate) — the pre-production companion gate.
+- [Development Lifecycle plugin](Development-Lifecycle) — the plugin that ships `/ci-cd`.
+- [CI gates](CI-Gates) — the reference for the crickets project's own gate battery.
+- [How to run a pre-launch readiness gate with /launch](Add-Launch-Readiness-Gate) — the pre-production companion gate.

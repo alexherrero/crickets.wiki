@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Goal:** Write a `wiki/architecture.yml` manifest so the wiki grows an **Architecture** section — one landing per large component, plus the nested sidebar — without hand-building any of the scaffolding.
-> **Prereqs:** the `wiki-maintenance` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); a scaffolded `wiki/` ([Provision a repo's wiki](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Provision-A-Repo-Wiki)); `PyYAML` available (`pip install pyyaml` — the manifest reader needs it); run from the target repo's root.
+> **Prereqs:** the `wiki-maintenance` plugin installed ([Install crickets plugins](Install-Into-Project)); a scaffolded `wiki/` ([Provision a repo's wiki](Provision-A-Repo-Wiki)); `PyYAML` available (`pip install pyyaml` — the manifest reader needs it); run from the target repo's root.
 
 Architecture is the one wiki section whose contents are **per-project**. Rather than hard-code its sub-sections, the generator reads a small manifest — `wiki/architecture.yml` — listing each large component. No manifest means no Architecture section (the section is gated on `bool(components)`); a malformed manifest **fails closed** and scaffolds nothing.
 
@@ -63,7 +63,7 @@ For a manifest of N components, gap-fill creates: the **Architecture** section l
 
 ## Related
 
-- [Provision a repo's wiki](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Provision-A-Repo-Wiki) — scaffold the six-section frame first; this how-to fills its Architecture section.
-- [Repo layout](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Repo-Layout) — where `wiki/architecture.yml` and the `architecture/` tree sit in the repo.
-- [Wiki-Maintenance plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Wiki-Maintenance) — the plugin that bundles `wiki-init` and the gate.
-- [Wiki Section Taxonomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/crickets-wiki) — why Architecture is a per-project manifest instead of hard-coded sub-sections.
+- [Provision a repo's wiki](Provision-A-Repo-Wiki) — scaffold the six-section frame first; this how-to fills its Architecture section.
+- [Repo layout](Repo-Layout) — where `wiki/architecture.yml` and the `architecture/` tree sit in the repo.
+- [Wiki-Maintenance plugin](Wiki-Maintenance) — the plugin that bundles `wiki-init` and the gate.
+- [Wiki Section Taxonomy](crickets-wiki) — why Architecture is a per-project manifest instead of hard-coded sub-sections.

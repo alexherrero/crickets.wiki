@@ -2,20 +2,20 @@
 
 > [!NOTE]
 > **Goal:** Take a change from a rough brief to a shipped feature by running it through the phase loop — `/plan` → `/work` → `/review` → `/release` — one gated step at a time, with the plan and its progress kept on disk so the change can span several sessions.
-> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)). Optional: agentm as the memory layer, for vault-backed state.
+> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](Install-Into-Project)). Optional: agentm as the memory layer, for vault-backed state.
 
 This is the core loop the `development-lifecycle` plugin gives you. Each phase does one job and then stops, and the plan, its progress, and the project's state live in files rather than in the conversation — which is what lets you pick a change back up in a later session. Run the phases in order; for a bug, take the shorter `/bugfix` track instead.
 
 ## Prerequisites
 
-- The `development-lifecycle` plugin installed on your host ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)).
+- The `development-lifecycle` plugin installed on your host ([Install crickets plugins](Install-Into-Project)).
 - A change to make — a feature, a refactor, or a bug report.
 
 ## Steps
 
-1. **Plan.** Run `/plan <brief>` to turn your brief into a task list with pass/fail criteria, written to `PLAN.md`. No code is written in this phase — it's just the plan. (When you have more than one change in flight at once, give each its own name — see [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan).)
+1. **Plan.** Run `/plan <brief>` to turn your brief into a task list with pass/fail criteria, written to `PLAN.md`. No code is written in this phase — it's just the plan. (When you have more than one change in flight at once, give each its own name — see [Run a named plan](Run-A-Named-Plan).)
 
-2. **Work.** Run `/work` to implement the plan. It works the tasks in order, one at a time, updating `progress.md` as it goes, and it stops only when a safety check fails or it needs a decision from you — otherwise it runs to the end of the plan. For a larger change, `/work` itself spawns the plan its own isolated worktree (via the host's native worktree primitive) and closes it out with an auto-merging pull request, when [`isolation.mode: worktree-per-plan`](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan) is configured or you ask for a worktree explicitly — you don't run a separate spawn or integrate command.
+2. **Work.** Run `/work` to implement the plan. It works the tasks in order, one at a time, updating `progress.md` as it goes, and it stops only when a safety check fails or it needs a decision from you — otherwise it runs to the end of the plan. For a larger change, `/work` itself spawns the plan its own isolated worktree (via the host's native worktree primitive) and closes it out with an auto-merging pull request, when [`isolation.mode: worktree-per-plan`](Run-A-Named-Plan) is configured or you ask for a worktree explicitly — you don't run a separate spawn or integrate command.
 
 3. **Review.** Run `/review` to put the change through an adversarial pass. The reviewer assumes the code has bugs and has to produce a failing test or a specific line-number defect, not a "looks good to me." Deterministic checks — typecheck, lint, tests — come first; the review adds to them.
 
@@ -35,8 +35,8 @@ For a defect, use `/bugfix <report>` instead of `/plan` + `/work`. It runs a sho
 
 ## Related
 
-- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Development-Lifecycle) — the plugin these phase commands belong to, and how it composes with the rest.
-- [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan) — run the loop against a named plan when several are in flight at once.
-- [Author a design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Author-A-Design) — the design step upstream of `/plan`.
-- [Why phase-gating](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Why-Phase-Gating) — why the loop is gated and its state lives on disk.
-- [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project) — get `development-lifecycle` onto your host.
+- [Development Lifecycle](Development-Lifecycle) — the plugin these phase commands belong to, and how it composes with the rest.
+- [Run a named plan](Run-A-Named-Plan) — run the loop against a named plan when several are in flight at once.
+- [Author a design](Author-A-Design) — the design step upstream of `/plan`.
+- [Why phase-gating](Why-Phase-Gating) — why the loop is gated and its state lives on disk.
+- [Install crickets plugins](Install-Into-Project) — get `development-lifecycle` onto your host.

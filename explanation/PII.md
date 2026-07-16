@@ -55,8 +55,8 @@ No configuration — the plugin works out of the box.
 
 ## See also
 
-- [Privacy design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-privacy) — the four-layer defense in depth.
-- [CI gates](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/CI-Gates) — the `check-no-pii` gate that backstops the scan.
-- [Plugin anatomy](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Plugin-Anatomy) — what a crickets plugin is.
+- [Privacy design](crickets-privacy) — the four-layer defense in depth.
+- [CI gates](CI-Gates) — the `check-no-pii` gate that backstops the scan.
+- [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin is.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

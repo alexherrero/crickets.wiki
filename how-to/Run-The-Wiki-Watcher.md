@@ -2,15 +2,15 @@
 
 > [!NOTE]
 > **Goal:** Run the `wiki-watch` engine over a watched repo and drive it on a loop, so the `documenter` keeps a wiki in sync — PR by default, direct-commit opt-in per trusted repo.
-> **Prereqs:** the `wiki-maintenance` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); the watched repo registered in `repo_registry` (`<vault>/_meta/repos.json`) with a `wiki_path`; `git` and — for PR dispatch — an authenticated `gh`. Optional: a durable-memory vault for cross-device cursors + audit log; without one, state falls back to `<repo>/.harness/wiki-watch/`.
+> **Prereqs:** the `wiki-maintenance` plugin installed ([Install crickets plugins](Install-Into-Project)); the watched repo registered in `repo_registry` (`<vault>/_meta/repos.json`) with a `wiki_path`; `git` and — for PR dispatch — an authenticated `gh`. Optional: a durable-memory vault for cross-device cursors + audit log; without one, state falls back to `<repo>/.harness/wiki-watch/`.
 
-The wiki-watcher is an **idempotent single-cycle engine you run on a loop**, not a daemon: one invocation runs one `poll → detect → judge → dispatch` cycle and exits. It's cooldown-gated and cursor-backed, so re-running it (`/loop` or cron) never drops a change or double-dispatches. The full config contract is in [Wiki-watch config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Wiki-Watch-Config).
+The wiki-watcher is an **idempotent single-cycle engine you run on a loop**, not a daemon: one invocation runs one `poll → detect → judge → dispatch` cycle and exits. It's cooldown-gated and cursor-backed, so re-running it (`/loop` or cron) never drops a change or double-dispatches. The full config contract is in [Wiki-watch config](Wiki-Watch-Config).
 
 ## Steps
 
 1. **Enable it for this host** (opt-in). In `<install-prefix>/.agentm-config.json` (default `~/.claude`) set `{"wiki_watch": {"enabled": true}}`. Absent or falsey leaves the watcher off.
 
-2. **Opt the repo in.** Create `<repo>/.harness/wiki-watch.json` — its *presence* is the per-repo opt-in. Set `watch_sources` (paths to watch) and `dispatch_mode` (`"pr"` or `"direct"`). Field shapes + defaults: [Wiki-watch config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Wiki-Watch-Config).
+2. **Opt the repo in.** Create `<repo>/.harness/wiki-watch.json` — its *presence* is the per-repo opt-in. Set `watch_sources` (paths to watch) and `dispatch_mode` (`"pr"` or `"direct"`). Field shapes + defaults: [Wiki-watch config](Wiki-Watch-Config).
 
 3. **Register the repo** in `repo_registry` (`<vault>/_meta/repos.json`) with a `wiki_path` so the engine knows which wiki to write, then confirm it resolves:
 
@@ -32,7 +32,7 @@ The wiki-watcher is an **idempotent single-cycle engine you run on a loop**, not
    - **`pr` (default):** opens a pull request via `gh` — open it and merge (the PR is the human-review boundary).
    - **`direct` (opt-in):** commits straight to the wiki's default branch — inspect the commit.
 
-   The full behavior table (branch naming, the `gh`-unavailable skip) is in [Wiki-watch config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Wiki-Watch-Config).
+   The full behavior table (branch naming, the `gh`-unavailable skip) is in [Wiki-watch config](Wiki-Watch-Config).
 
 6. **Drive it on a loop.** Re-invoke under the host's loop — `/loop /wiki-watch`, or a cron line:
 
@@ -40,12 +40,12 @@ The wiki-watcher is an **idempotent single-cycle engine you run on a loop**, not
    */30 * * * * cd <repo> && claude -p "/wiki-watch"
    ```
 
-   The cooldown + cursors make repeated runs safe. Antigravity has no installable scheduling path for a shipped plugin yet, so the loop is Claude-first — run the skill manually there ([Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Antigravity-Limitations)).
+   The cooldown + cursors make repeated runs safe. Antigravity has no installable scheduling path for a shipped plugin yet, so the loop is Claude-first — run the skill manually there ([Antigravity limitations](Antigravity-Limitations)).
 
 ## Related
 
-- [Wiki-watch config](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Wiki-Watch-Config) — the three config sources, state/audit, and what's watched vs. filtered.
-- [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Antigravity-Limitations) — the scheduling gap that makes the loop Claude-first.
-- [Style-learning loop](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Style-Learning-Loop) — the sibling wiki-maintenance reference (how the wiki stays in your voice).
-- [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project) — get `wiki-maintenance` onto your host.
-- [Wiki-watcher design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/crickets-wiki) — why the watch loop, PR-default, and idempotency exist.
+- [Wiki-watch config](Wiki-Watch-Config) — the three config sources, state/audit, and what's watched vs. filtered.
+- [Antigravity limitations](Antigravity-Limitations) — the scheduling gap that makes the loop Claude-first.
+- [Style-learning loop](Style-Learning-Loop) — the sibling wiki-maintenance reference (how the wiki stays in your voice).
+- [Install crickets plugins](Install-Into-Project) — get `wiki-maintenance` onto your host.
+- [Wiki-watcher design](crickets-wiki) — why the watch loop, PR-default, and idempotency exist.

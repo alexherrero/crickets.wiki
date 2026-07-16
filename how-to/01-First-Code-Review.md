@@ -23,7 +23,7 @@ Confirm it's enabled:
 claude plugin list
 ```
 
-You should see `code-review`. (On Antigravity the install is by path instead — see [Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project).)
+You should see `code-review`. (On Antigravity the install is by path instead — see [Install crickets plugins](Install-Into-Project).)
 
 ## Step 2 — Plant a bug in a scratch repo
 
@@ -85,12 +85,12 @@ rm -rf "$SCRATCH"
 ## What you learned
 
 - **`code-review` is standalone** — `/code-review` reviews any diff or PR with no `/work` cycle. No argument means the working-tree diff; pass a range (`main...HEAD`), a branch, or a PR (`#123`) to review something else.
-- **The review is adversarial** — the reviewer is primed to assume bugs exist, so it returns a *failing test*, a *`DEFECT: file:line`*, or *`NO ISSUES FOUND`* — never vague "looks good" prose ([why that matters](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Why-Adversarial-Review)).
+- **The review is adversarial** — the reviewer is primed to assume bugs exist, so it returns a *failing test*, a *`DEFECT: file:line`*, or *`NO ISSUES FOUND`* — never vague "looks good" prose ([why that matters](Why-Adversarial-Review)).
 - **It reports, never fixes** — standalone, the fix is yours; inside a `/work` loop it becomes a follow-up task.
 - **A cross-model reviewer** runs first when `agy` is present, to escape the same-model echo chamber; without it, the in-process reviewer runs alone.
 
 ## Next
 
-- [Run a standalone code review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Use-Code-Review) — the recipe form, once you've done this once.
-- [Why adversarial review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Why-Adversarial-Review) — why "assume bugs exist" finds real ones a neutral pass misses.
-- [Install more crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project) — the full six-plugin set and all three install modes.
+- [Run a standalone code review](Use-Code-Review) — the recipe form, once you've done this once.
+- [Why adversarial review](Why-Adversarial-Review) — why "assume bugs exist" finds real ones a neutral pass misses.
+- [Install more crickets plugins](Install-Into-Project) — the full six-plugin set and all three install modes.

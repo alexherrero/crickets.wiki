@@ -5,7 +5,7 @@
 
 > [!NOTE]
 > **Goal:** Gate a first production rollout with a structured readiness checklist — observability wired, rollback tested, feature flag off-switch confirmed, staged rollout plan written — using the `/launch` command before any production users see the feature.
-> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)); a feature ready for first production exposure; observability instrumented (see [/observe](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Add-Observability-With-Observe)).
+> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](Install-Into-Project)); a feature ready for first production exposure; observability instrumented (see [/observe](Add-Observability-With-Observe)).
 
 `/launch` is the **first-production-rollout gate**; it is distinct from `/release` (which is the pre-merge code gate). `/launch` enforces:
 
@@ -78,7 +78,7 @@ Common rationalizations that signal something is wrong (from `src/development-li
 
 ## See also
 
-- [Development Lifecycle plugin](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Development-Lifecycle) — the plugin that ships `/launch`.
-- [How to instrument code with /observe](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Add-Observability-With-Observe) — observability must be wired before `/launch` passes.
-- [How to author CI/CD pipelines with /ci-cd](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Author-A-CICD-Pipeline) — the pipeline authoring companion.
-- [Manifest schema](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Manifest-Schema) — command primitive frontmatter reference
+- [Development Lifecycle plugin](Development-Lifecycle) — the plugin that ships `/launch`.
+- [How to instrument code with /observe](Add-Observability-With-Observe) — observability must be wired before `/launch` passes.
+- [How to author CI/CD pipelines with /ci-cd](Author-A-CICD-Pipeline) — the pipeline authoring companion.
+- [Manifest schema](Manifest-Schema) — command primitive frontmatter reference

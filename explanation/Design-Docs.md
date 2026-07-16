@@ -25,7 +25,7 @@ The second is the decision-record discipline. As the agent works, it watches for
 |---|---|---|
 | Enhances (soft) | — | None. |
 | Enhanced by (soft) | — | None. |
-| Requires (hard) | [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Development-Lifecycle) | The `/design` command delegates to development-lifecycle's `/design` implementation; without it the command has nothing to delegate to. |
+| Requires (hard) | [Development Lifecycle](Development-Lifecycle) | The `/design` command delegates to development-lifecycle's `/design` implementation; without it the command has nothing to delegate to. |
 | Required by (hard) | — | None. |
 
 ### Why not
@@ -53,9 +53,9 @@ No configuration — the plugin works out of the box. The `/design` command read
 
 ## See also
 
-- [How to author a design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Author-A-Design) — the step-by-step guide for `/design author → translate → sequence`.
-- [How to record an architectural decision](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Record-An-Architectural-Decision) — the amendment-log workflow, and where the `adr` skill still applies.
-- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Development-Lifecycle) — owns the `/design` and `/document-decision` implementations this plugin builds on.
-- [Development lifecycle design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-development-lifecycle) · [Design-docs design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/crickets-design) — the deeper design.
+- [How to author a design](Author-A-Design) — the step-by-step guide for `/design author → translate → sequence`.
+- [How to record an architectural decision](Record-An-Architectural-Decision) — the amendment-log workflow, and where the `adr` skill still applies.
+- [Development Lifecycle](Development-Lifecycle) — owns the `/design` and `/document-decision` implementations this plugin builds on.
+- [Development lifecycle design](crickets-development-lifecycle) · [Design-docs design](crickets-design) — the deeper design.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

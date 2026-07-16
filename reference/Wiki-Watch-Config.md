@@ -6,7 +6,7 @@ The **wiki-watcher** keeps a wiki in sync with its source repo automatically. Yo
 
 It is an **idempotent single-cycle engine you run on a loop**. Each invocation runs one `detect → judge → author → dispatch` cycle and exits. You re-invoke it with Claude Code `/loop` or cron. This keeps your wiki up to date **asynchronously as you work**. Cursors and a processed-set make repeated runs safe.
 
-This is the async path. It is distinct from the synchronous path. The synchronous path is the phase-boundary dispatch built into the development-lifecycle commands. The commands `/plan`, `/work`, `/release`, and `/bugfix` run the same `documenter` in-session the moment a phase completes. The watcher reuses that documenter on a loop for doc-worthy changes outside a phase boundary. This covers work outside the harness flow, or a repo you are not driving through the phase commands. That is why it runs decoupled, autonomous, and PR-gated. To drive it, see [How to run the wiki-watcher](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-The-Wiki-Watcher). For the rationale, read [the design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-wiki).
+This is the async path. It is distinct from the synchronous path. The synchronous path is the phase-boundary dispatch built into the development-lifecycle commands. The commands `/plan`, `/work`, `/release`, and `/bugfix` run the same `documenter` in-session the moment a phase completes. The watcher reuses that documenter on a loop for doc-worthy changes outside a phase boundary. This covers work outside the harness flow, or a repo you are not driving through the phase commands. That is why it runs decoupled, autonomous, and PR-gated. To drive it, see [How to run the wiki-watcher](Run-The-Wiki-Watcher). For the rationale, read [the design](crickets-wiki).
 
 There is no dedicated config file. The watcher reads three sources. Each source lives with the layer that owns it. The device config says whether the watcher may run at all. The per-repo marker says how it runs. The vault's repo registry says which wiki it writes to. Run config never lives in the vault. The vault carries the cross-device index. Everything about how this machine runs stays on this machine.
 
@@ -85,7 +85,7 @@ Candidates face a coarse **significance pre-filter** before they reach the doc-w
 
 ## Related
 
-- [How to run the wiki-watcher](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-The-Wiki-Watcher) — the task-oriented walkthrough.
-- [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Antigravity-Limitations) — why the scheduling that re-invokes this engine is Claude-first.
-- [Compatibility](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Compatibility) — supported hosts.
-- [Wiki-watcher design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-wiki) — the index-vs-run-config split and the rest of the rationale.
+- [How to run the wiki-watcher](Run-The-Wiki-Watcher) — the task-oriented walkthrough.
+- [Antigravity limitations](Antigravity-Limitations) — why the scheduling that re-invokes this engine is Claude-first.
+- [Compatibility](Compatibility) — supported hosts.
+- [Wiki-watcher design](crickets-wiki) — the index-vs-run-config split and the rest of the rationale.

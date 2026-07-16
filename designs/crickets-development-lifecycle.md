@@ -52,7 +52,7 @@ So the per-workflow **Artifacts** lines below name paths relative to that root: 
 - **`harness-context-session-start`** (`SessionStart`) — surfaces `.harness/PLAN.md` + `progress.md` at session boot so the agent reads the plan before the operator's first message. No-op when no plan is active.
 - **`compact-nudge-resume`** (`UserPromptSubmit`) — on every user prompt, injects a `/clear`-over-`/compact` nudge when context ≥ 60% full or > 400 assistant turns; silent below threshold or on a fresh session. Keeps the session context lean so the state-on-disk substrate can resume cleanly.
 
-Both hooks are Claude-only; they do not fire on Antigravity (see [Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/designs/Antigravity-Limitations)).
+Both hooks are Claude-only; they do not fire on Antigravity (see [Antigravity limitations](Antigravity-Limitations)).
 
 ### Routed dispatch + mandatory fan-out announcement (as-built)
 

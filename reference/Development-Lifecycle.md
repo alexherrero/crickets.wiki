@@ -28,9 +28,9 @@ The whole loop runs on disk instead of in the conversation. The plan lives in fi
 | Direction | Plugin | How |
 |---|---|---|
 | Enhances (soft) | — | None. Development Lifecycle is the base, not an enhancer. |
-| Enhanced by (soft) | [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Code-Review) · [Developer Safety](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Safety) · [Wiki Maintenance](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Wiki-Maintenance) | Code Review runs the adversarial reviewers at `/review`; Developer Safety adds its recoverability control across the loop; Wiki Maintenance dispatches the documenter at phase boundaries — each only when installed alongside. |
+| Enhanced by (soft) | [Code Review](Code-Review) · [Developer Safety](Developer-Safety) · [Wiki Maintenance](Wiki-Maintenance) | Code Review runs the adversarial reviewers at `/review`; Developer Safety adds its recoverability control across the loop; Wiki Maintenance dispatches the documenter at phase boundaries — each only when installed alongside. |
 | Requires (hard) | — | None. Development Lifecycle is fully standalone (`requires: []`). |
-| Required by (hard) | [Design Docs](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Design-Docs) · [GitHub CI](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/GitHub-CI) · [GitHub Projects](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/GitHub-Projects) · [Releasing Conventions](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Releasing-Conventions) · [Testing Conventions](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Testing-Conventions) | Each declares `requires: [development-lifecycle]` — they extend the phase loop and do not install without it. |
+| Required by (hard) | [Design Docs](Design-Docs) · [GitHub CI](GitHub-CI) · [GitHub Projects](GitHub-Projects) · [Releasing Conventions](Releasing-Conventions) · [Testing Conventions](Testing-Conventions) | Each declares `requires: [development-lifecycle]` — they extend the phase loop and do not install without it. |
 
 ### Why not
 
@@ -44,7 +44,7 @@ Development Lifecycle is opinionated about how a change should move from brief t
 
 ### Commands & skills
 
-Each primitive links to the source that implements it. The phase and ship commands are host-symmetric. The six agents are host-symmetric. The two hooks are Claude-only ([Antigravity limitations](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Antigravity-Limitations)).
+Each primitive links to the source that implements it. The phase and ship commands are host-symmetric. The six agents are host-symmetric. The two hooks are Claude-only ([Antigravity limitations](Antigravity-Limitations)).
 
 | Primitive | Kind | What it does |
 |---|---|---|
@@ -78,11 +78,11 @@ There is no configuration. The plugin works out of the box. The phase commands r
 
 ## See also
 
-- [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Named-Plans) · [See every active plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/See-Every-Active-Plan) — These documents cover the multi-plan surface.
-- [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-A-Named-Plan) · [Run isolated tasks](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Run-Isolated-Tasks) — These documents detail the worktree lifecycle. They include `/work`'s own auto-spawn and auto-close-out.
-- [Evaluator](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Evaluator) — This document explains the `/review` grader's dispatch contract.
-- [Code Review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Code-Review) · [Developer Safety](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Developer-Safety) — These are the sibling plugins that enhance the loop.
-- [Why phase-gating](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Why-Phase-Gating) · [Why adversarial review](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Why-Adversarial-Review) — These documents explain why the loop is shaped this way.
-- [Development lifecycle design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-development-lifecycle) · [Composition design](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/crickets-composition) — These documents detail the deeper design.
+- [Named plans](Named-Plans) · [See every active plan](See-Every-Active-Plan) — These documents cover the multi-plan surface.
+- [Run a named plan](Run-A-Named-Plan) · [Run isolated tasks](Run-Isolated-Tasks) — These documents detail the worktree lifecycle. They include `/work`'s own auto-spawn and auto-close-out.
+- [Evaluator](Evaluator) — This document explains the `/review` grader's dispatch contract.
+- [Code Review](Code-Review) · [Developer Safety](Developer-Safety) — These are the sibling plugins that enhance the loop.
+- [Why phase-gating](Why-Phase-Gating) · [Why adversarial review](Why-Adversarial-Review) — These documents explain why the loop is shaped this way.
+- [Development lifecycle design](crickets-development-lifecycle) · [Composition design](crickets-composition) — These documents detail the deeper design.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/reference/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

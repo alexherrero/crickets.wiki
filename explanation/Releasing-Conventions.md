@@ -27,7 +27,7 @@ When you are ready to ship, it runs a release checklist before you tag anything:
 |---|---|---|
 | Enhances (soft) | — | None. |
 | Enhanced by (soft) | — | None. |
-| Requires (hard) | [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Development-Lifecycle) | The `/release` phase this discipline gates; the skill's checklist is what that phase applies before tagging. Both must be enabled for the skill to load. |
+| Requires (hard) | [Development Lifecycle](Development-Lifecycle) | The `/release` phase this discipline gates; the skill's checklist is what that phase applies before tagging. Both must be enabled for the skill to load. |
 | Required by (hard) | — | None. |
 
 ### Why not
@@ -55,7 +55,7 @@ No configuration — the plugin works out of the box. It requires `development-l
 
 ## See also
 
-- [Development Lifecycle](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Development-Lifecycle) — the `/release` phase this discipline gates, plus `/work`, `/plan`, and `/bugfix`.
-- [Customization Types](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Customization-Types) — what `kind: rule` and `kind: skill` mean.
+- [Development Lifecycle](Development-Lifecycle) — the `/release` phase this discipline gates, plus `/work`, `/plan`, and `/bugfix`.
+- [Customization Types](Customization-Types) — what `kind: rule` and `kind: skill` mean.
 
-[Reference](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Reference) · [Architecture](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Architecture) · [Home](https://raw.githubusercontent.com/wiki/alexherrero/crickets/explanation/Home)
+[Reference](Reference) · [Architecture](Architecture) · [Home](Home)

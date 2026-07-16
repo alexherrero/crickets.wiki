@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Goal:** Take a problem from ambiguous brief to a sequenced set of named plans using the `/design` command's three sub-verbs — `author` (walk the 10-section design-doc template to `Status: final`), `translate` (split the final doc into structural parts), and `sequence` (emit one named plan per part, first activated and the rest staged).
-> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Install-Into-Project)) at a version that ships `/design` (0.5.0 or later); a clean working tree; a problem worth a design (ambiguous, multi-stakeholder, or with cross-cutting Quality-Attributes / Operations concerns). For an already-settled design, skip `/design` and go straight to [`/plan`](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan).
+> **Prereqs:** the `development-lifecycle` plugin installed ([Install crickets plugins](Install-Into-Project)) at a version that ships `/design` (0.5.0 or later); a clean working tree; a problem worth a design (ambiguous, multi-stakeholder, or with cross-cutting Quality-Attributes / Operations concerns). For an already-settled design, skip `/design` and go straight to [`/plan`](Run-A-Named-Plan).
 
 `/design` is the **upstream authoring step** of the phase loop — it starts *earlier* than `/plan`. Use it when the problem is not yet tasks-shaped; use `/plan` once the design is settled. The three sub-verbs run in order: `author` → `translate` → `sequence`. The gate between them is a single hard `Status: final` check (run by the tested helper `design_doc.py`), so you cannot skip ahead — only the human approval inside `author` sets `final`.
 
@@ -18,7 +18,7 @@
 
 4. **Sequence the parts into plans (`/design sequence`).** Run `/design sequence <slug>`. The command re-checks the `Status: final` gate and that `parts/` is non-empty and valid, then topo-sorts the parts via `design_sequence.py order <doc-dir>/parts` (deterministic; alphabetical tie-break; halts on a dependency cycle or a missing dependency, surfacing the helper's message verbatim). It maps each part to a `/plan`-shaped PLAN body (`Status: planning`, with `parent_design_doc` + `parent_part_slug` traceability frontmatter) and writes them via the shipped `stage_plan.py`: the **first** part (topo order) is `activate`d as `PLAN-<doc-slug>-<first-part-slug>.md`, and the **rest** are staged into `queued-plans/`. The singleton `PLAN.md` is never touched.
 
-5. **Run the sequenced plans.** Pick up the activated plan with `/work --name <doc-slug>-<first-part-slug>` (or hand it to a worker — see [Run a coordinator-directed worker team](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Coordinator-Directed-Worker-Team)). Each emitted PLAN is `Status: planning`, a *draft* decomposition — run `/plan --name <doc-slug>-<part-slug>` against it to refine the tasks before `/work`. When a queued part's turn comes, activate it with `/plan --activate <doc-slug>-<part-slug>` (see [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan)).
+5. **Run the sequenced plans.** Pick up the activated plan with `/work --name <doc-slug>-<first-part-slug>` (or hand it to a worker — see [Run a coordinator-directed worker team](Run-A-Coordinator-Directed-Worker-Team)). Each emitted PLAN is `Status: planning`, a *draft* decomposition — run `/plan --name <doc-slug>-<part-slug>` against it to refine the tasks before `/work`. When a queued part's turn comes, activate it with `/plan --activate <doc-slug>-<part-slug>` (see [Run a named plan](Run-A-Named-Plan)).
 
 ## Worked scenarios
 
@@ -123,8 +123,8 @@ test -f <resolved-harness>/PLAN.md && echo "singleton present and untouched"
 
 ## See also
 
-- [Named plans](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Named-Plans) — the reference for the phase-loop command surface `/design` joins, including the `/design` row.
-- [Run a named plan](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Named-Plan) — drive the named plans `/design sequence` emits.
-- [Run a coordinator-directed worker team](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Run-A-Coordinator-Directed-Worker-Team) — hand the sequenced plans to workers; `tech-lead` forward-references the `/design` → `/plan` authoring arc.
-- [Coordinator roles](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/Coordinator-Roles) — the `tech-lead` role whose authoring floor `/design` raises.
-- [Development lifecycle design — package /design as a command](https://raw.githubusercontent.com/wiki/alexherrero/crickets/how-to/crickets-development-lifecycle) — why `/design` ships as a command (tested Python helper + thin prompt), not a skill.
+- [Named plans](Named-Plans) — the reference for the phase-loop command surface `/design` joins, including the `/design` row.
+- [Run a named plan](Run-A-Named-Plan) — drive the named plans `/design sequence` emits.
+- [Run a coordinator-directed worker team](Run-A-Coordinator-Directed-Worker-Team) — hand the sequenced plans to workers; `tech-lead` forward-references the `/design` → `/plan` authoring arc.
+- [Coordinator roles](Coordinator-Roles) — the `tech-lead` role whose authoring floor `/design` raises.
+- [Development lifecycle design — package /design as a command](crickets-development-lifecycle) — why `/design` ships as a command (tested Python helper + thin prompt), not a skill.
