@@ -48,4 +48,4 @@ The wiki-watcher is an **idempotent single-cycle engine you run on a loop**, not
 - [Antigravity limitations](Antigravity-Limitations) — the scheduling gap that makes the loop Claude-first.
 - [Wiki Maintenance](Wiki-Maintenance) — the plugin page: `wiki-author`, the `documenter` and the voice files the watcher's drafts use.
 - [Install crickets plugins](Install-Crickets-Plugins) — get `wiki-maintenance` onto your host.
-- [Wiki-watcher design](crickets-wiki) — why the watch loop, PR-default, and idempotency exist.
+- [Wiki-watcher design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-wiki.md) — why the watch loop, PR-default, and idempotency exist.

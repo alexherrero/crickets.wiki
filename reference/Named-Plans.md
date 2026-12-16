@@ -137,7 +137,7 @@ This is a re-entry, not a spawn. The pointer is only ever followed to a director
 > Every state-of-the-world failure collapses to exit 1 on purpose. Re-entry is a convenience layer, so a pointer left behind by a worktree you deleted by hand degrades to a visible note and carries on — it can never become something that stops a plan. `worktree_marker.py clear <slug>` drops a pointer; `/work` runs it itself at close-out (step 12), and the note tells you the command when a stale one turns up.
 
 > [!NOTE]
-> **Operator authority, two forms.** Worker worktrees require your authority. You provide this through an explicit instruction to spawn one, or through a durable `isolation.mode: worktree-per-plan` configuration in `.harness/project.json`. We forbid silent, authority-free auto-spawning. The [Developer safety design](crickets-developer-safety) document explains both forms.
+> **Operator authority, two forms.** Worker worktrees require your authority. You provide this through an explicit instruction to spawn one, or through a durable `isolation.mode: worktree-per-plan` configuration in `.harness/project.json`. We forbid silent, authority-free auto-spawning. The [Developer safety design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-developer-safety.md) document explains both forms.
 
 ## Closing out a plan
 
@@ -254,7 +254,7 @@ Such a plan can't be staged (staging needs the task layout), and it archives at 
 
 - [Author a design](Author-A-Design) — keep the living design note a plan reads for its locked calls.
 - [Run a named plan](Run-A-Named-Plan) — the task recipe for driving `/work --name <slug>` and friends, including the auto-spawn + auto-close-out flow.
-- [Development lifecycle design — worktree-native flow](crickets-development-lifecycle) — the decision behind host-native worktree creation and the PR-gated close-out replacing the old merge-then-gate-then-hard-reset model.
+- [Development lifecycle design — worktree-native flow](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-development-lifecycle.md) — the decision behind host-native worktree creation and the PR-gated close-out replacing the old merge-then-gate-then-hard-reset model.
 - [Open a project by name](Open-A-Project-By-Name) — the read-side recipe: `/open` for a project's plans and their status.
 - [Development Lifecycle](Development-Lifecycle) — the phase-loop plugin these commands belong to.
 - [Why phase-gating](Why-Phase-Gating) — why the loop is gated and state lives on disk.

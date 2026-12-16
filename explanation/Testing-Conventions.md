@@ -51,6 +51,6 @@ No configuration needed.
 ## See also
 
 - [Code Review](Code-Review) — runs the correctness pass for missing and unproven tests.
-- [Conventions design](crickets-conventions) — design note for `conventions`.
+- [Conventions design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-conventions.md) — design note for `conventions`.
 
 [Reference](Reference) · [Architecture](Architecture) · [Home](Home)

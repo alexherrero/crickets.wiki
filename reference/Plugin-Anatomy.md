@@ -1,6 +1,6 @@
 # Plugin anatomy
 
-A crickets plugin is a **functional group of primitives**. These primitives include skills, agents, commands, and hooks. You author them once under `src/<group>/`. A build script generates them into a native host plugin at `dist/<host>/plugins/<group>/`. The host's plugin manager installs this folder. The group folder *is* the plugin. Its name is the plugin slug. crickets doesn't redefine the host plugin format. It generates files into that format. This page outlines the crickets-side anatomy. It shows what you find in a plugin and how plugins relate. Read [the v3 design](crickets-build-system) to learn why you build it this way. Read [Compatibility](Compatibility) for host coverage.
+A crickets plugin is a **functional group of primitives**. These primitives include skills, agents, commands, and hooks. You author them once under `src/<group>/`. A build script generates them into a native host plugin at `dist/<host>/plugins/<group>/`. The host's plugin manager installs this folder. The group folder *is* the plugin. Its name is the plugin slug. crickets doesn't redefine the host plugin format. It generates files into that format. This page outlines the crickets-side anatomy. It shows what you find in a plugin and how plugins relate. Read [the v3 design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-build-system.md) to learn why you build it this way. Read [Compatibility](Compatibility) for host coverage.
 
 ## ⚡ Quick Reference
 
@@ -41,7 +41,7 @@ Plugins use three relationships. They scale in coupling.
 - **`requires`** — It acts as a hard dependency. On Claude Code, the manifest's native `dependencies` auto-installs the base. On Antigravity, the plugin ships thin. You must install the base first.
 - **`enhances`** — It acts as a soft dependency. The plugin works alone. It augments a target when you install both. It engages via a capability probe instead of a hard link.
 
-Here is a representative set of shipped plugins. You can find the full roster in the [Designs](Designs) section.
+Here is a representative set of shipped plugins. You can find the full roster in the [Designs](https://github.com/alexherrero/crickets/blob/main/wiki/designs/Designs.md) section.
 
 | Plugin | Standalone? | Relation to the base |
 |---|---|---|
@@ -62,4 +62,4 @@ The pipeline moves from `src/<group>/` through `python3 scripts/generate.py buil
 - [Per-host paths](Per-Host-Paths) — where each kind lands, per host.
 - [Manifest schema](Manifest-Schema) — `group.yaml` + primitive frontmatter.
 - [Modify a plugin](Modify-A-Plugin) — edit `src/`, regenerate, dogfood.
-- [Crickets v3.0 — native plugins](crickets-build-system) — the design + rationale.
+- [Crickets v3.0 — native plugins](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-build-system.md) — the design + rationale.

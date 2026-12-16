@@ -65,7 +65,7 @@ Per-repo voice and structure overrides live in `wiki/.diataxis-conventions.md`. 
 
 - [Provision a repo's wiki](Provision-A-Repo-Wiki) · [Run the wiki-watcher](Run-The-Wiki-Watcher) — the how-tos.
 - [Wiki Watch Config](Wiki-Watch-Config) — the watcher config.
-- [Wiki design](crickets-wiki) — why provisioning joins authoring, and the gate-distribution split.
+- [Wiki design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-wiki.md) — why provisioning joins authoring, and the gate-distribution split.
 - [Development Lifecycle](Development-Lifecycle) — the base plugin whose wiki this keeps current.
 - [Antigravity Limitations](Antigravity-Limitations) — which surfaces are Claude-first.
 

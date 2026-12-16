@@ -54,6 +54,6 @@ No configuration — the plugin works out of the box. The `/design` command find
 - [How to author a design](Author-A-Design) — the steps for writing or updating a design note with `/design`.
 - [How to record an architectural decision](Record-An-Architectural-Decision) — the amendment-log workflow.
 - [Development Lifecycle](Development-Lifecycle) — reads the notes this plugin keeps, through `/plan`.
-- [Development lifecycle design](crickets-development-lifecycle) · [Design-docs design](crickets-design) — the deeper design.
+- [Development lifecycle design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-development-lifecycle.md) · [Design-docs design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-design.md) — the deeper design.
 
 [Reference](Reference) · [Architecture](Architecture) · [Home](Home)

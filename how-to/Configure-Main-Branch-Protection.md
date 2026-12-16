@@ -58,5 +58,5 @@ Expected: `allow_force_pushes: false`, `linear_history: true`, status checks lis
 ## See also
 
 - [CI gates](CI-Gates) — the full gate battery the required status checks reference
-- [Development lifecycle design — Concurrent-release coordination](crickets-development-lifecycle) — why this model was chosen and the re-audit trigger if plan concurrency grows past a handful of simultaneous landers
+- [Development lifecycle design — Concurrent-release coordination](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-development-lifecycle.md) — why this model was chosen and the re-audit trigger if plan concurrency grows past a handful of simultaneous landers
 - [Run a named plan](Run-A-Named-Plan) — how `/work`'s auto-spawn step creates the `worktree-<slug>` branch this protection applies to

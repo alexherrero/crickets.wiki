@@ -39,7 +39,7 @@ The autonomous executor runs as one `/work` **session per worktree** with full t
 
 It never runs parallel implementers. Single-threaded execution is the safety rule everything else depends on, and the per-task check sets the autonomy boundary.
 
-Plans reach a worker through `/plan`. `/plan --name <slug>` authors a named plan. `/plan --stage <slug>` stages a queued task that `/work` ignores. `/plan --activate <slug>` promotes it. Running `/work` on an active plan hands it to a worktree when authorized by your instruction or `isolation.mode: worktree-per-plan` ([Developer safety design](crickets-developer-safety)).
+Plans reach a worker through `/plan`. `/plan --name <slug>` authors a named plan. `/plan --stage <slug>` stages a queued task that `/work` ignores. `/plan --activate <slug>` promotes it. Running `/work` on an active plan hands it to a worktree when authorized by your instruction or `isolation.mode: worktree-per-plan` ([Developer safety design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-developer-safety.md)).
 
 ## Related
 

@@ -4,7 +4,7 @@
 > **Goal:** Install the crickets plugins into Claude Code and/or Antigravity from a released commit, keep them updated, and go back to an earlier release.
 > **Prereqs:** `claude` (Claude Code) and/or `agy` (Antigravity) on your PATH; `git` and `python3`. No clone of crickets.
 
-crickets ships as **native host plugins** generated from one source ([Build system design](crickets-build-system)). Installs follow the **`stable`** branch on GitHub, which only ever holds a released commit. A candidate is tried on the **`rc`** branch first. The default set is thirteen ([the full roster](Plugins)).
+crickets ships as **native host plugins** generated from one source ([Build system design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-build-system.md)). Installs follow the **`stable`** branch on GitHub, which only ever holds a released commit. A candidate is tried on the **`rc`** branch first. The default set is thirteen ([the full roster](Plugins)).
 
 ## Steps
 

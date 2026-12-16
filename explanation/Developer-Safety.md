@@ -56,6 +56,6 @@ No configuration — the plugin works out of the box. The kill switch is driven 
 
 - [Hooks](Hooks) — the full hook catalog and per-host effectiveness.
 - [Compatibility](Compatibility) — per-hook Antigravity effectiveness (observe-only vs. doesn't fire at all).
-- [Developer-safety design](crickets-developer-safety) · [Composition design](crickets-composition) — the deeper design.
+- [Developer-safety design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-developer-safety.md) · [Composition design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-composition.md) — the deeper design.
 
 [Reference](Reference) · [Architecture](Architecture) · [Home](Home)

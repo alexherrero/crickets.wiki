@@ -6,7 +6,7 @@
 > Last updated: 2026-11-22 (crickets plan 105: model ids)
 
 > [!NOTE]
-> **Routed dispatch came and went (2026-07-04 → 2026-11-22).** The forward pointer that stood here said the phase commands would read [token-audit](crickets-token-audit)'s versioned routing table at each dispatch and print a mandatory fan-out announcement before every sub-agent launch. That layer was built, then taken back out of the phase commands in `development-lifecycle` 1.3.0: the `explorer` dispatch in `/work` and `/bugfix` now names `sonnet` directly, no phase command prints the announcement, and `/plan`'s step template has no `Work-type` or `Tier hint` field (an old plan that carries them still parses). The build-it / create-it loop names a model for each of its passes. token-audit's routing table and its routing-conformance report remain, outside the phase commands.
+> **Routed dispatch came and went (2026-07-04 → 2026-11-22).** The forward pointer that stood here said the phase commands would read [token-audit](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-token-audit.md)'s versioned routing table at each dispatch and print a mandatory fan-out announcement before every sub-agent launch. That layer was built, then taken back out of the phase commands in `development-lifecycle` 1.3.0: the `explorer` dispatch in `/work` and `/bugfix` now names `sonnet` directly, no phase command prints the announcement, and `/plan`'s step template has no `Work-type` or `Tier hint` field (an old plan that carries them still parses). The build-it / create-it loop names a model for each of its passes. token-audit's routing table and its routing-conformance report remain, outside the phase commands.
 
 ## Intent
 
@@ -36,7 +36,7 @@ Routing defaults, as shipped (crickets plan 105, `development-lifecycle` 2.2.0):
 - **`/plan`, `/spec`, `/design`, `/build-it` and `/create-it` recommend Sonnet 5.5 (`claude-sonnet-5-5`)** for planning, authoring and making. `/build-it` and `/create-it`'s reviewers pick their own models.
 - **`worker` and `evaluator` pin `sonnet`.** Plan 105 retired the `researcher` and `tech-lead` agents that this list used to name.
 
-Defaults are operator-overridable via `claude --model` or the `/model` command. The full model × effort tier scale (T0–T4 + the persona→tier map) lives in the [model + effort routing design](https://github.com/alexherrero/agentm/wiki/agentm-model-effort-routing). The concrete model ids the tier scale draws from live in [token-audit](crickets-token-audit)'s versioned routing table (`src/tokens/scripts/routing_table.py`): its rows name `claude-opus-5-5`, `claude-sonnet-5-5` and `opusplan`, and it recognizes `claude-fable-5-2` without routing to it.
+Defaults are operator-overridable via `claude --model` or the `/model` command. The full model × effort tier scale (T0–T4 + the persona→tier map) lives in the [model + effort routing design](https://github.com/alexherrero/agentm/wiki/agentm-model-effort-routing). The concrete model ids the tier scale draws from live in [token-audit](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-token-audit.md)'s versioned routing table (`src/tokens/scripts/routing_table.py`): its rows name `claude-opus-5-5`, `claude-sonnet-5-5` and `opusplan`, and it recognizes `claude-fable-5-2` without routing to it.
 
 ### Terse output style
 
@@ -63,15 +63,15 @@ Source locations (`src/development-lifecycle/` unless noted):
 ## Notes
 
 - **Parity with the global directive is the spec.** The operator's `~/.claude/CLAUDE.md` token-discipline block (2026-06-13) is authoritative; any divergence in these primitives is a defect.
-- **`output-styles/` and `rules/` are new subdirs within the `developer-workflows` plugin group** — `generate.py` and `lint_src.py` may need generator patches to discover them (task 2 audits first). See the [Composition design](crickets-composition) for the discovery-path decision.
+- **`output-styles/` and `rules/` are new subdirs within the `developer-workflows` plugin group** — `generate.py` and `lint_src.py` may need generator patches to discover them (task 2 audits first). See the [Composition design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-composition.md) for the discovery-path decision.
 - **Compact-nudge context signal:** `CLAUDE_CONTEXT_USAGE_PERCENTAGE` availability is confirmed at build; JSONL line-count proxy is the documented fallback.
 
 ## Related
 
-- [Development lifecycle design](crickets-development-lifecycle) — the routing-defaults design decision, and the history of the routed-dispatch layer noted above
-- [Composition design](crickets-composition) — the `output-style`/`rule` discovery-path decision
+- [Development lifecycle design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-development-lifecycle.md) — the routing-defaults design decision, and the history of the routed-dispatch layer noted above
+- [Composition design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-composition.md) — the `output-style`/`rule` discovery-path decision
 - [Model + effort routing design](https://github.com/alexherrero/agentm/wiki/agentm-model-effort-routing) — the T0–T4 tier + effort policy this page's static defaults are a hardcoded instance of
-- [Token-audit design](crickets-token-audit) — the measurement + budget-gate capability this efficiency protocol is being automated into, and the **single home of current model ids** (the versioned routing table, seeded and rendered there) plus the `classify_work_type` classifier that resolves a dispatch to one of its rows
+- [Token-audit design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-token-audit.md) — the measurement + budget-gate capability this efficiency protocol is being automated into, and the **single home of current model ids** (the versioned routing table, seeded and rendered there) plus the `classify_work_type` classifier that resolves a dispatch to one of its rows
 - [Customization types](../reference/Customization-Types) — what each primitive kind is
 - [Manifest Schema](../reference/Manifest-Schema) — frontmatter contract including `model:` and the discovery table
 - [Hooks](../reference/Hooks) — the hook catalog and how `UserPromptSubmit` events work

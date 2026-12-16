@@ -74,7 +74,7 @@ The engine discovers the plugin by looking in a known place under your plugin-in
 
 ### What's live
 
-The backend is fully live — the sole vault-backend implementation since the V5-3 cutover (agentm v5.5.0, 2026-06-17). Beyond the `vault-doctor` health check and conflict detection, it serves as the actual memory store: it stores and reads back your Markdown exactly, and it correctly refuses a write when another session changed the same file first (the concurrency guard). The dedicated `obsidian-vault-conformance` CI job runs the conformance + discovery + doctor suites against a checked-out agentm kernel on every push (Linux + Windows) — see [CI gates](CI-Gates). The full contract is described in the [obsidian-vault design](crickets-obsidian-vault).
+The backend is fully live — the sole vault-backend implementation since the V5-3 cutover (agentm v5.5.0, 2026-06-17). Beyond the `vault-doctor` health check and conflict detection, it serves as the actual memory store: it stores and reads back your Markdown exactly, and it correctly refuses a write when another session changed the same file first (the concurrency guard). The dedicated `obsidian-vault-conformance` CI job runs the conformance + discovery + doctor suites against a checked-out agentm kernel on every push (Linux + Windows) — see [CI gates](CI-Gates). The full contract is described in the [obsidian-vault design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-obsidian-vault.md).
 
 ### Host coverage
 
@@ -95,6 +95,6 @@ The vault location is resolved at runtime, not baked into the plugin. The engine
 - [CI gates](CI-Gates) — the gate battery this backend's conformance suite runs in.
 - [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin's `scripts/` payload is.
 - [Antigravity limitations](Antigravity-Limitations) — why the automatic session-start nudge is Claude-only, and the host-gap register it belongs to.
-- [obsidian-vault design](crickets-obsidian-vault) — the deeper design. [vault-git](crickets-vault-git) — how the vault's history and backup run outside this plugin.
+- [obsidian-vault design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-obsidian-vault.md) — the deeper design. [vault-git](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-vault-git.md) — how the vault's history and backup run outside this plugin.
 
 [Reference](Reference) · [Architecture](Architecture) · [Home](Home)

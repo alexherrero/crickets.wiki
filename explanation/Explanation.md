@@ -13,4 +13,4 @@ crickets is the toolbox of hands that pairs with [AgentM](https://github.com/ale
 
 ## See also
 
-[Reference](Reference) · [Designs](Designs) · [Home](Home)
+[Reference](Reference) · [Designs](https://github.com/alexherrero/crickets/blob/main/wiki/designs/Designs.md) · [Home](Home)

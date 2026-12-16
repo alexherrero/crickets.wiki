@@ -55,4 +55,4 @@ A change goes through five stages after it is written: a dev session, the pull r
 
 - [Install crickets plugins](Install-Crickets-Plugins): installing, updating and going back as a user.
 - [CI gates](CI-Gates): the version checks a pull request must pass.
-- [Build system design](crickets-build-system): why installs follow a released commit.
+- [Build system design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-build-system.md): why installs follow a released commit.

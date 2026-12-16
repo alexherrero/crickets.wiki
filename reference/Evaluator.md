@@ -124,6 +124,6 @@ The allowlist is `Read · Glob · Grep` only. It has no Bash, Write, Edit, or ne
 
 ## Related
 
-- [Development lifecycle design — evaluator](crickets-development-lifecycle) — why the tight allowlist, the caller-supplied rubric, and coexisting with `adversarial-reviewer`.
+- [Development lifecycle design — evaluator](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-development-lifecycle.md) — why the tight allowlist, the caller-supplied rubric, and coexisting with `adversarial-reviewer`.
 - [evaluator agent spec](https://github.com/alexherrero/crickets/blob/main/src/development-lifecycle/agents/evaluator.md) — the canonical body (input/output contracts, full failure modes).
 - [Customization types](Customization-Types) — what `kind: agent` is.

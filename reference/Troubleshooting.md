@@ -62,7 +62,7 @@ Symptom: You dispatch a plugin-defined custom agent (e.g. `development-lifecycle
 
 ## The wiki published wrong
 
-- **A page shows the wrong content.** This is almost certainly a case-insensitive basename collision. The `check-wiki` rule-g and the deploy job both guard it. Check the failing run first ([Wiki design](crickets-wiki)).
+- **A page shows the wrong content.** This is almost certainly a case-insensitive basename collision. The `check-wiki` rule-g and the deploy job both guard it. Check the failing run first ([Wiki design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-wiki.md)).
 - **Nav/sidebar looks stale.** The wiki re-mirrors on every push that touches `wiki/**`. A bad publish self-heals on the next green push.
 
 ## The wiki-watcher did nothing

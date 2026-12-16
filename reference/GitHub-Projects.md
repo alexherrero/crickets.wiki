@@ -163,6 +163,6 @@ The gate surfaces four kinds of drift: an item with no issue yet, an issue missi
 - [Development Lifecycle](Development-Lifecycle) — the base plugin `github-projects` requires.
 - [CI gates](CI-Gates) — the gate battery `check_project_sync.py` joins.
 - [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin's `scripts/` payload is.
-- [GitHub Projects design](crickets-github-projects) — the locked design calls (the taxonomy, materialization, field schema, silent-source, and surface) and the why-not-the-alternative for each.
+- [GitHub Projects design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-github-projects.md) — the locked design calls (the taxonomy, materialization, field schema, silent-source, and surface) and the why-not-the-alternative for each.
 
 [Reference](Reference) · [Architecture](Architecture) · [Home](Home)

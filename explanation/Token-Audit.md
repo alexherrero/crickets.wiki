@@ -56,7 +56,7 @@ No configuration — the plugin works out of the box. It resolves the session au
 
 ## See also
 
-- [Composition design](crickets-composition) · [Token-audit design](crickets-token-audit) — the deeper design.
+- [Composition design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-composition.md) · [Token-audit design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-token-audit.md) — the deeper design.
 - [Status-Line-Meter](Status-Line-Meter) — the live-metering companion that builds on this plugin.
 
 [Reference](Reference) · [Architecture](Architecture) · [Home](Home)

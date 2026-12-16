@@ -55,7 +55,7 @@ No configuration — the plugin works out of the box.
 
 ## See also
 
-- [Privacy design](crickets-privacy) — the four-layer defense in depth.
+- [Privacy design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-privacy.md) — the four-layer defense in depth.
 - [CI gates](CI-Gates) — the `check-no-pii` gate that backstops the scan.
 - [Plugin anatomy](Plugin-Anatomy) — what a crickets plugin is.
 

@@ -30,7 +30,7 @@ crickets/
 - **`.claude-plugin/` + `.agents/plugins/`** — the repo-root marketplace pointers each host reads.
 - **`bootstrap.sh`** — installs the recommended plugin set in one line; only ever calls the hosts' native `plugin install`.
 - **`src/privacy/templates/hooks/pre-push`** — the PII enforcer a clone copies into `.git/hooks/` ([CONTRIBUTING](https://github.com/alexherrero/crickets/blob/main/CONTRIBUTING.md)).
-- **`wiki/`** — this documentation, published to the GitHub wiki on every push ([Wiki design](crickets-wiki)).
+- **`wiki/`** — this documentation, published to the GitHub wiki on every push ([Wiki design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-wiki.md)).
 
 ## Forward-owned library code (dark registry)
 
@@ -41,7 +41,7 @@ crickets keeps this convention as a markdown table because there is no scorecard
 | Code | Current owner | Registered future owner | Note |
 |---|---|---|---|
 | `src/maintenance/scripts/agentm_bridge.py` (+ sibling library scripts under `src/maintenance/scripts/`) | `maintenance` plugin (crickets) | FRIDAY F1 | Cross-plugin agentm-reaching library code — see [Coordinator-Roles](Coordinator-Roles) for the pattern's shape. |
-| `src/research/scripts/agentm_bridge.py` (+ sibling library scripts under `src/research/scripts/`) | `research` plugin (crickets) | FRIDAY F1 | Same pattern; `research`'s design already names the personal-knowledge-management trajectory FRIDAY converges on ([crickets-research](crickets-research)). |
+| `src/research/scripts/agentm_bridge.py` (+ sibling library scripts under `src/research/scripts/`) | `research` plugin (crickets) | FRIDAY F1 | Same pattern; `research`'s design already names the personal-knowledge-management trajectory FRIDAY converges on ([crickets-research](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-research.md)). |
 
 ## Related
 

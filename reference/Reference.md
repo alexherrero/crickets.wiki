@@ -24,4 +24,4 @@ Look up how crickets is built — what a plugin is, the kinds you can author, wh
 
 ## See also
 
-[How-to](How-To) · [Architecture](Architecture) · [Designs](Designs) · [Home](Home)
+[How-to](How-To) · [Architecture](Architecture) · [Designs](https://github.com/alexherrero/crickets/blob/main/wiki/designs/Designs.md) · [Home](Home)

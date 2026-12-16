@@ -79,6 +79,6 @@ There is no plugin configuration. The phase commands read and write the project'
 - [Evaluator](Evaluator) — This document explains the grader's dispatch contract and the done-check.
 - [Code Review](Code-Review) · [Developer Safety](Developer-Safety) — These are the sibling plugins that enhance the loop.
 - [Why phase-gating](Why-Phase-Gating) · [Why adversarial review](Why-Adversarial-Review) — These documents explain why the loop is shaped this way.
-- [Development lifecycle design](crickets-development-lifecycle) · [Composition design](crickets-composition) — These documents detail the deeper design.
+- [Development lifecycle design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-development-lifecycle.md) · [Composition design](https://github.com/alexherrero/crickets/blob/main/wiki/designs/crickets-composition.md) — These documents detail the deeper design.
 
 [Reference](Reference) · [Architecture](Architecture) · [Home](Home)
